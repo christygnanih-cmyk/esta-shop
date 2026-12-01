@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESTA SHOP - Élégance & Style</title>
+    <!-- Importation de la police Fredoka -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --overlay-top: rgba(7, 14, 26, 0.55);
+            --overlay-bottom: rgba(15, 29, 54, 0.55);
+            --header-bg: rgba(9, 19, 38, 0.92);
+            --card-bg: rgba(18, 30, 52, 0.75);
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-color: #38bdf8;
+            --whatsapp-color: #22c55e;
+            --secondary-color: #0ea5e9;
+            --border-color: rgba(56, 189, 248, 0.2);
+            --shadow-color: rgba(0, 0, 0, 0.4);
+        }
+
+        [data-theme="light"] {
+            --overlay-top: rgba(240, 249, 255, 0.78);
+            --overlay-bottom: rgba(224, 242, 254, 0.85);
+            --header-bg: rgba(255, 255, 255, 0.92);
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --text-color: #0f172a;
+            --text-muted: #64748b;
+            --accent-color: #0284c7;
+            --whatsapp-color: #16a34a;
+            --secondary-color: #0284c7;
+            --border-color: rgba(2, 132, 199, 0.2);
+            --shadow-color: rgba(15, 23, 42, 0.08);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: linear-gradient(var(--overlay-top), var(--overlay-bottom)), 
+                              url('fond.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            transition: background 0.4s ease, color 0.3s;
+        }
+
+        .promo-banner {
+            background: linear-gradient(90deg, #0284c7, #38bdf8, #0284c7);
+            color: #ffffff;
+            font-weight: 600;
+            padding: 10px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        /* En-tête professionnel fixe */
+        header {
+            position: sticky;
+            top: 0;
+            background: var(--header-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 20px 20px 20px;
+            text-align: center;
+            z-index: 1000;
+            box-shadow: 0 4px 20px var(--shadow-color);
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.3s;
+            box-shadow: 0 2px 8px var(--shadow-color);
+        }
+        .theme-toggle:hover {
+            background: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+
+        .curved-title-container {
+            position: relative;
+            display: inline-block;
+            margin: 5px auto 0 auto;
+            width: 100%;
+            max-width: 5550px;
+        }
+
+        .tropical-decor {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            top: 0;
+            left: 0;
+        }
+
+        .coconut-tree-left, .coconut-tree-right, .birds-container {
+            position: absolute;
+            font-size: 1.8rem;
+            filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.4));
+        }
+
+        .coconut-tree-left { left: 12%; bottom: 5px; }
+        .coconut-tree-right { right: 12%; bottom: 5px; transform: scaleX(-1); }
+        .delivery-truck {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 2px;
+            font-size: 1.5rem;
+            animation: driveTruck 3s ease-in-out infinite alternate;
+        }
+        .birds-container { top: -12px; left: 50%; transform: translateX(-50%); font-size: 1.1rem; }
+
+        @keyframes driveTruck {
+            0% { transform: translateX(-50%) translateY(0); }
+            100% { transform: translateX(-50%) translateY(-2px); }
+        }
+
+        .curved-svg {
+            width: 100%;
+            height: 110px;
+            overflow: visible;
+        }
+
+        .curved-text {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 40px;
+            font-weight: 700;
+            text-transform: uppercase;
+            fill: url(#titleGradient);
+            filter: drop-shadow(0 2px 10px rgba(56, 189, 248, 0.5));
+            letter-spacing: 3px;
+        }
+
+        .slogan {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            margin: 2px 0 8px 0;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 0 0 15px 0;
+        }
+
+        .header-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .cart-info, .wishlist-info, .qr-info, .special-order-info {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            color: var(--text-color);
+            box-shadow: 0 2px 10px var(--shadow-color);
+            font-family: inherit;
+        }
+        .special-order-info {
+            border-color: var(--accent-color);
+        }
+        .cart-info:hover, .wishlist-info:hover, .qr-info:hover, .special-order-info:hover {
+            background: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        /* Modals professionnelles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(3, 7, 18, 0.75);
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(6px);
+        }
+        .modal-content {
+            background-color: var(--header-bg);
+            padding: 30px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 480px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            max-height: 80vh;
+            overflow-y: auto;
+            color: var(--text-color);
+        }
+        .modal-content h2 {
+            margin-top: 0;
+            color: var(--accent-color);
+            text-align: center;
+            font-size: 1.4rem;
+        }
+        .modal-items-list {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+        }
+        .modal-items-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+        .btn-remove {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: 0.2s;
+        }
+        .btn-remove:hover { background: #dc2626; }
+
+        .special-order-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 14px;
+            text-align: left;
+        }
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .form-field label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        .form-field input,
+        .form-field textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 0.9rem;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .form-field input:focus,
+        .form-field textarea:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+        }
+
+        .btn-close, .btn-action-whatsapp {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+            text-decoration: none;
+            transition: 0.3s;
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+        .btn-close {
+            background-color: #334155;
+            color: white;
+        }
+        .btn-close:hover { background-color: #475569; }
+        .btn-action-whatsapp {
+            background-color: var(--whatsapp-color);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+        }
+        .btn-action-whatsapp:hover { opacity: 0.9; }
+
+        /* Contenu principal et filtres */
+        .main-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .search-container {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .search-container input {
+            padding: 12px 20px;
+            width: 100%;
+            max-width: 450px;
+            border-radius: 25px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px var(--shadow-color);
+            box-sizing: border-box;
+        }
+        .search-container input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .filter-btn {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 6px var(--shadow-color);
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+            transform: translateY(-1px);
+        }
+
+        .sub-filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .sub-filter-btn {
+            background-color: var(--card-bg);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 6px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            transition: 0.2s;
+            display: none;
+        }
+        .sub-filter-btn.active, .sub-filter-btn:hover {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+        .sub-filter-btn.visible { display: inline-block; }
+
+        .dropdown-container {
+            text-align: center;
+            margin-bottom: 25px;
+            display: none;
+        }
+        .dropdown-container.visible { display: block; }
+        .custom-dropdown {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            outline: none;
+        }
+
+        /* Grille des produits professionnelle */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 8px 25px var(--shadow-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+            backdrop-filter: blur(8px);
+            overflow: visible;
+            z-index: 1;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(2, 132, 199, 0.15);
+            border-color: var(--accent-color);
+            z-index: 50;
+        }
+
+        .btn-wishlist {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            font-size: 1.2rem;
+            cursor: pointer;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px var(--shadow-color);
+            transition: 0.2s;
+            z-index: 3;
+        }
+        .btn-wishlist:hover { transform: scale(1.1); background: rgba(255,255,255,0.1); }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            position: relative;
+            z-index: 2;
+            cursor: zoom-in;
+        }
+
+        /* Aperçu agrandi modéré laissant voir le site */
+        .hover-preview-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: rgba(3, 7, 18, 0.35);
+            pointer-events: none;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .hover-preview-overlay.active {
+            display: flex;
+        }
+
+        .hover-preview-img {
+            display: block;
+            max-width: min(520px, 75vw);
+            max-height: 60vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 14px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            border: 2px solid var(--accent-color);
+            background: rgba(15, 23, 42, 0.92);
+            padding: 8px;
+        }
+
+        .badge {
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent-color);
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            align-self: flex-start;
+            margin: 12px 0 6px 0;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border: 1px solid var(--border-color);
+        }
+        .product-card h3 {
+            margin: 6px 0;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+        .product-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            flex-grow: 1;
+            margin: 0 0 10px 0;
+            line-height: 1.4;
+        }
+        .btn-cart, .btn-whatsapp {
+            display: block;
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 6px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-cart {
+            background-color: rgba(56, 189, 248, 0.1);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+        }
+        .btn-cart:hover {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+        .btn-whatsapp {
+            background-color: var(--whatsapp-color);
+            color: #ffffff;
+        }
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            color: var(--text-muted);
+        }
+        .btn-empty-special {
+            margin-top: 14px;
+            background: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .btn-empty-special:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--whatsapp-color);
+            color: #fff;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 4px 20px rgba(34, 197, 94, 0.4);
+            z-index: 999;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .whatsapp-float:hover { transform: scale(1.08); }
+
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+            padding: 30px 20px;
+            background: var(--header-bg);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="promo-banner">
+        🔥 LIVRAISON RAPIDE DISPONIBLE SUR TOUTES VOS COMMANDES · PROFITEZ DE NOS NOUVEAUTÉS ! 🔥
+    </div>
+
+    <header>
+        <button class="theme-toggle" id="themeToggleBtn">🌙 Mode</button>
+        
+        <div class="curved-title-container">
+            <div class="tropical-decor">
+                <span class="birds-container">🕊️ 🦅 🕊️</span>
+                <span class="coconut-tree-left">🌴</span>
+                <span class="delivery-truck">🚚💨</span>
+                <span class="coconut-tree-right">🌴</span>
+            </div>
+            <svg class="curved-svg" viewBox="0 0 600 130">
+                <defs>
+                    <path id="curvePath" d="M 50,105 Q 300,10 550,105" />
+                    <linearGradient id="titleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#38bdf8" />
+                        <stop offset="50%" stop-color="#ffffff" />
+                        <stop offset="100%" stop-color="#0284c7" />
+                    </linearGradient>
+                </defs>
+                <text class="curved-text" text-anchor="middle">
+                    <textPath href="#curvePath" startOffset="50%">ESTA SHOP</textPath>
+                </text>
+            </svg>
+        </div>
+
+        <div class="slogan">🌟 La qualité à bon prix 🌟</div>
+        <p>Découvrez nos articles disponibles et commandez directement sur WhatsApp</p>
+        
+        <div class="header-actions">
+            <div class="cart-info" id="openCartBtn">🛒 Panier (<span id="cartCount">0</span>)</div>
+            <div class="wishlist-info" id="openWishlistBtn">❤️ Favoris (<span id="wishlistCount">0</span>)</div>
+            <button type="button" class="special-order-info" id="openSpecialOrderBtn">✨ Commande spéciale</button>
+            <div class="qr-info" id="openQrModalBtn">📱 QR Code</div>
+        </div>
+    </header>
+
+    <!-- Modals -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <h2>Votre Panier ESTA SHOP</h2>
+            <ul class="modal-items-list" id="cartItemsList">
+                <li style="text-align: center; color: var(--text-muted);">Votre panier est vide</li>
+            </ul>
+            <a href="#" class="btn-action-whatsapp" id="checkoutWhatsappBtn" target="_blank" style="display:none;">💬 Commander le panier sur WhatsApp</a>
+            <button class="btn-close" id="closeCartBtn">Fermer</button>
+        </div>
+    </div>
+
+    <div class="modal" id="wishlistModal">
+        <div class="modal-content">
+            <h2>Vos Favoris (Coup de cœur)</h2>
+            <ul class="modal-items-list" id="wishlistItemsList">
+                <li style="text-align: center; color: var(--text-muted);">Aucun favori enregistré</li>
+            </ul>
+            <a href="#" class="btn-action-whatsapp" id="shareWishlistWhatsappBtn" target="_blank" style="display:none;">💬 Envoyer mes favoris sur WhatsApp</a>
+            <button class="btn-close" id="closeWishlistBtn">Fermer</button>
+        </div>
+    </div>
+
+    <div class="modal" id="specialOrderModal">
+        <div class="modal-content">
+            <h2>✨ Passer une commande spéciale</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; text-align: center; margin: 8px 0 0 0;">
+                Vous cherchez un article qui ne figure pas sur le catalogue ? Décrivez votre besoin et envoyez la demande sur WhatsApp.
+            </p>
+            <form class="special-order-form" id="specialOrderForm">
+                <div class="form-field">
+                    <label for="specialClientName">Votre nom *</label>
+                    <input type="text" id="specialClientName" placeholder="Ex : Koffi Mensah" required>
+                </div>
+                <div class="form-field">
+                    <label for="specialItemName">Article ou produit souhaité *</label>
+                    <input type="text" id="specialItemName" placeholder="Ex : Réfrigérateur 2 portes, canapé d'angle, montre..." required>
+                </div>
+                <div class="form-field">
+                    <label for="specialDetails">Détails (quantité, modèle, couleur, budget...)</label>
+                    <textarea id="specialDetails" rows="3" placeholder="Précisez vos préférences ou toute information utile..."></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="specialLocation">Lieu de livraison *</label>
+                    <input type="text" id="specialLocation" placeholder="Ex : Porto-Novo, Cotonou..." required>
+                </div>
+                <button type="submit" class="btn-action-whatsapp">💬 Envoyer la commande spéciale sur WhatsApp</button>
+            </form>
+            <button type="button" class="btn-close" id="closeSpecialOrderBtn">Fermer</button>
+        </div>
+    </div>
+
+    <div class="modal" id="qrModal">
+        <div class="modal-content" style="text-align: center;">
+            <h2>Scannez pour commander</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Flashez ce code QR avec votre téléphone pour ouvrir la boutique ou nous contacter sur WhatsApp.</p>
+            <div style="margin: 20px 0; background: #fff; padding: 15px; display: inline-block; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://api.whatsapp.com/send/?phone=22953807295&text=Bonjour,%20je%20souhaite%20visiter%20ESTA%20SHOP" alt="QR Code ESTA SHOP" style="display: block; width: 160px; height: 160px;">
+            </div>
+            <button class="btn-close" id="closeQrModalBtn">Fermer</button>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="🔍 Rechercher un article...">
+        </div>
+
+        <!-- Filtres par Grandes Catégories -->
+        <div class="filters">
+            <button class="filter-btn active" data-group="all">✨ Tous</button>
+            <button class="filter-btn" data-group="maison">🏠 Maison & Décoration</button>
+            <button class="filter-btn" data-group="cuisine">🍳 Cuisine & Électro</button>
+            <button class="filter-btn" data-group="mode">👟 Mode & Accessoires</button>
+            <button class="filter-btn" data-group="bebe">👶 Bébé & Enfants</button>
+            <button class="filter-btn" data-group="loisirs">📚 Loisirs & Sport</button>
+            <button class="filter-btn" data-group="pneus">🛞 Pneus</button>
+        </div>
+
+        <!-- Sous-catégories dynamiques -->
+        <div class="sub-filters">
+            <button class="sub-filter-btn" data-group="maison" data-sub="parfums">Parfums senteur</button>
+            <button class="sub-filter-btn" data-group="maison" data-sub="pot-fleur">Pot de fleur</button>
+            <button class="sub-filter-btn" data-group="maison" data-sub="chandelier">Chandelier</button>
+            <button class="sub-filter-btn" data-group="maison" data-sub="verrerie">Verrerie</button>
+            <button class="sub-filter-btn" data-group="maison" data-sub="matelas">Matelas</button>
+            <button class="sub-filter-btn" data-group="maison" data-sub="meuble">Meubles</button>
+            <button class="sub-filter-btn" data-group="maison" data-sub="divan">Divans</button>
+            <button class="sub-filter-btn" data-group="maison" data-sub="tableau-art">Tableaux d'art</button>
+            <button class="sub-filter-btn" data-group="maison" data-sub="autre">Autre</button>
+
+            <button class="sub-filter-btn" data-group="cuisine" data-sub="ustensile">Ustensiles de cuisine</button>
+            <button class="sub-filter-btn" data-group="cuisine" data-sub="frigos">Frigos</button>
+            <button class="sub-filter-btn" data-group="cuisine" data-sub="cafetiere">Cafetières</button>
+            <button class="sub-filter-btn" data-group="cuisine" data-sub="fer">Fers à repasser</button>
+            <button class="sub-filter-btn" data-group="cuisine" data-sub="telephone">Téléphone portable</button>
+
+            <button class="sub-filter-btn" data-group="mode" data-sub="chapeau">Chapeau</button>
+            <button class="sub-filter-btn" data-group="mode" data-sub="chaussure">Chaussures (Toutes)</button>
+            <button class="sub-filter-btn" data-group="mode" data-sub="montre">Montre (Toutes)</button>
+            <button class="sub-filter-btn" data-group="mode" data-sub="vetement">Vêtements (Tous)</button>
+
+            <button class="sub-filter-btn" data-group="bebe" data-sub="bebe">Articles pour bébé</button>
+            <button class="sub-filter-btn" data-group="bebe" data-sub="jouets">Jouets</button>
+            <button class="sub-filter-btn" data-group="bebe" data-sub="doudou">Doudous et nounours</button>
+
+            <button class="sub-filter-btn" data-group="loisirs" data-sub="livre">Livres</button>
+            <button class="sub-filter-btn" data-group="loisirs" data-sub="sport">Appareils de sport</button>
+            <button class="sub-filter-btn" data-group="loisirs" data-sub="massage">Appareils de massage</button>
+        </div>
+
+        <!-- Menus déroulants -->
+        <div class="dropdown-container" id="shoeDropdownContainer">
+            <select class="custom-dropdown" id="shoeSelect">
+                <option value="all-shoes">-- Filtrer par type de chaussures --</option>
+                <option value="chaussure-homme">Chaussures homme</option>
+                <option value="chaussure-femme">Chaussures femme</option>
+                <option value="chaussure-enfant">Chaussures enfant</option>
+            </select>
+        </div>
+
+        <div class="dropdown-container" id="watchDropdownContainer">
+            <select class="custom-dropdown" id="watchSelect">
+                <option value="all-watches">-- Filtrer par type de montre --</option>
+                <option value="montre-homme">Montre homme</option>
+                <option value="montre-femme">Montre femme</option>
+                <option value="montre-enfant">Montre enfant</option>
+            </select>
+        </div>
+
+        <div class="dropdown-container" id="clothesDropdownContainer">
+            <select class="custom-dropdown" id="clothesSelect">
+                <option value="all-clothes">-- Filtrer par type de vêtements --</option>
+                <option value="vetement-homme">Vêtements homme</option>
+                <option value="vetement-femme">Vêtements femme</option>
+                <option value="vetement-enfant">Vêtements enfant</option>
+            </select>
+        </div>
+
+        <!-- Grille des produits -->
+        <div class="products-grid">
+            <!-- MODE -->
+            <div class="product-card" data-group="mode" data-sub="chaussure-homme">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500" alt="Chaussures cuir homme">
+                <span class="badge">MODE - HOMME</span>
+                <h3>Chaussures de ville en cuir</h3>
+                <p>Élégantes et confortables pour le bureau.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="mode" data-sub="chaussure-femme">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500" alt="Escarpins">
+                <span class="badge">MODE - FEMME</span>
+                <h3>Escarpins élégants</h3>
+                <p>Parfaits pour vos grandes occasions.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="mode" data-sub="chaussure-homme">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="chaussure-crampons-1.jpg" alt="Chaussures de football à crampons orange, bleu et noir">
+                <span class="badge">MODE - CHAUSSURES</span>
+                <h3>Chaussures de football à crampons orange et bleu</h3>
+                <p>Modèle dynamique à lacets et semelle à crampons avec motifs géométriques.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <!-- MAISON -->
+            <div class="product-card" data-group="maison" data-sub="pot-fleur">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=500" alt="Pot de fleur design">
+                <span class="badge">MAISON</span>
+                <h3>Pot de fleur design scandinave</h3>
+                <p>Idéal pour sublimer votre salon ou balcon.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="chandelier">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=500" alt="Chandelier moderne">
+                <span class="badge">MAISON</span>
+                <h3>Chandelier doré chic</h3>
+                <p>Créez une ambiance chaleureuse et lumineuse.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="chandelier">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="chandelier-porcelaine.jpg" alt="Chandelier en porcelaine">
+                <span class="badge">MAISON - CHANDELIER</span>
+                <h3>Chandelier en porcelaine</h3>
+                <p>Chandeliers blancs élégants pour décorer votre intérieur.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="divan">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="divan-4-places-cuir.jpg" alt="Divans 4 place en cuir">
+                <span class="badge">MAISON - DIVANS</span>
+                <h3>Divans 4 place en cuir</h3>
+                <p>Ensemble spacieux et confortable en cuir pour votre salon.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="verrerie">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="verrerie-1.jpg" alt="Verre de table">
+                <span class="badge">MAISON - VERRERIE</span>
+                <h3>Verre de table</h3>
+                <p>Verres et pièces en verre pour la table et le service.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="tableau-art">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=500" alt="Tableau d'art mural">
+                <span class="badge">MAISON - TABLEAUX D'ART</span>
+                <h3>Tableau d'art décoratif</h3>
+                <p>Apportez une touche artistique et élégante à vos murs.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="tableau-art">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="tableau-1.jpg" alt="Tableau encadré et cadres muraux">
+                <span class="badge">MAISON - TABLEAUX D'ART</span>
+                <h3>Tableau encadré et cadres muraux</h3>
+                <p>Tableau décoratif sous film protecteur accompagné de cadres variés.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="tableau-art">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="tableau-2.jpg" alt="Tableaux muraux carte du monde et cadres">
+                <span class="badge">MAISON - TABLEAUX D'ART</span>
+                <h3>Assortiment tableaux, carte et cadres</h3>
+                <p>Tableaux muraux, grande carte décorative, cadres et miroirs.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="tableau-art">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="tableau-3.jpg" alt="Toiles d'art et cadres décoratifs">
+                <span class="badge">MAISON - TABLEAUX D'ART</span>
+                <h3>Collection toiles d'art et cadres</h3>
+                <p>Peintures sur toile, affiches décoratives et cadres assortis.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <!-- MAISON - AUTRE -->
+            <div class="product-card" data-group="maison" data-sub="autre">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="autre-1.jpg" alt="Bouchons de bouteille sculptés">
+                <span class="badge">MAISON - AUTRE</span>
+                <h3>Bouchons de bouteille sculptés (lot de 2)</h3>
+                <p>Bouchons en liège surmontés de bustes sculptés aux expressions détaillées.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="autre">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="autre-2.jpg" alt="Paire de sabots décoratifs sur socle bois">
+                <span class="badge">MAISON - AUTRE</span>
+                <h3>Paire de sabots décoratifs sur socle</h3>
+                <p>Pièces décoratives montées sur socles en bois avec fourrure fauve et sabots noirs.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="autre">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="autre-3.jpg" alt="Racine et bois flotté sculpté décoratif">
+                <span class="badge">MAISON - AUTRE</span>
+                <h3>Bois flotté sculpté décoratif</h3>
+                <p>Pièce naturelle en bois brut aux formes organiques et nervures marquées.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="autre">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="autre-4.jpg" alt="Figurine romantique en porcelaine">
+                <span class="badge">MAISON - AUTRE</span>
+                <h3>Figurine romantique en porcelaine</h3>
+                <p>Statuette en porcelaine peinte à la main avec fleurs en relief et touches dorées.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="autre">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="autre-5.jpg" alt="Guirlande lumineuse à câble noir">
+                <span class="badge">MAISON - AUTRE</span>
+                <h3>Guirlande lumineuse à câble noir</h3>
+                <p>Guirlande électrique à câble noir avec boîtier de contrôle pour décoration lumineuse.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="autre">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="autre-6.jpg" alt="Couronne décorative ambrée et perles">
+                <span class="badge">MAISON - AUTRE</span>
+                <h3>Couronne décorative ambrée et perles</h3>
+                <p>Couronne circulaire ornée de perles ambrées, petites fleurs et touches nacrées.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="autre">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="autre-7.jpg" alt="Coffret guirlande 100 LED blanc intérieur">
+                <span class="badge">MAISON - AUTRE</span>
+                <h3>Coffret guirlande 100 LED blanc (intérieur)</h3>
+                <p>Guirlande lumineuse 100 LED blanc pour intérieur avec 8 fonctions d'éclairage.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="autre">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="autre-8.jpg" alt="Guirlande lumineuse boules ajourées métallisées">
+                <span class="badge">MAISON - AUTRE</span>
+                <h3>Guirlande lumineuse boules ajourées métallisées</h3>
+                <p>Guirlande décorative avec boules métallisées ajourées et boîtier à piles transparent.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="autre">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="autre-9.jpg" alt="Lot de 3 balles de tennis jaune fluo">
+                <span class="badge">MAISON - AUTRE</span>
+                <h3>Lot de 3 balles de tennis jaune fluo</h3>
+                <p>Trois balles de tennis jaune vif en feutre avec coutures claires pour le jeu ou l'entraînement.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="autre">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="autre-10.jpg" alt="Ensemble ordinateur de bureau HP avec écran, clavier et souris">
+                <span class="badge">MAISON - AUTRE</span>
+                <h3>Ensemble ordinateur de bureau HP</h3>
+                <p>Unité centrale compacte HP avec écran, clavier et souris filaires.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="autre">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="autre-11.jpg" alt="Unité centrale noire Acer Aspire avec ports avant">
+                <span class="badge">MAISON - AUTRE</span>
+                <h3>Unité centrale Acer Aspire</h3>
+                <p>Tour compacte noire avec connectique frontale USB, lecteur de cartes et audio.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="autre">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="autre-12.jpg" alt="Unité centrale HP Pavilion Slimline noire et argentée">
+                <span class="badge">MAISON - AUTRE</span>
+                <h3>Unité centrale HP Pavilion Slimline</h3>
+                <p>Boîtier fin noir et argent avec lecteur optique, lecteur de cartes et ports avant.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <!-- CUISINE -->
+            <div class="product-card" data-group="cuisine" data-sub="ustensile">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=500" alt="Set de casseroles">
+                <span class="badge">CUISINE</span>
+                <h3>Set de casseroles anti-adhésives</h3>
+                <p>Batterie complète pour cuisiner en toute simplicité.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="cuisine" data-sub="ustensile">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="ustensile-1.jpg" alt="Coffret de couverts / cuillères dorées style bambou (Brass Plated)">
+                <span class="badge">CUISINE - USTENSILES DE CUISINE</span>
+                <h3>Coffret de couverts / cuillères dorées style bambou (Brass Plated)</h3>
+                <p>Ustensiles de service dorés à manche façon bambou en coffret.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="cuisine" data-sub="ustensile">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="ustensile-2.jpg" alt="Coupe ou plat en bois sculpté">
+                <span class="badge">CUISINE - USTENSILES DE CUISINE</span>
+                <h3>Coupe en bois sculpté</h3>
+                <p>Ustensile ou plat de service en bois massif travaillé à la main.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <!-- CAFETIÈRES -->
+            <div class="product-card" data-group="cuisine" data-sub="cafetiere">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=500" alt="Cafetière express">
+                <span class="badge">CUISINE</span>
+                <h3>Cafetière moderne programmable</h3>
+                <p>Pour un réveil plein d'énergie chaque matin.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="cuisine" data-sub="cafetiere">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="cafetiere-1.jpg" alt="Cafetière filtre Philips noire avec verseuse en verre">
+                <span class="badge">CUISINE - CAFETIÈRES</span>
+                <h3>Cafetière filtre Philips noire</h3>
+                <p>Cafetière électrique noire avec verseuse graduée en verre et interrupteur lumineux.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="cuisine" data-sub="cafetiere">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="cafetiere-2.jpg" alt="Cafetière Cecotec finition acier inoxydable">
+                <span class="badge">CUISINE - CAFETIÈRES</span>
+                <h3>Cafetière Cecotec finition inox</h3>
+                <p>Modèle élégant en acier inoxydable et noir avec verseuse en verre et bouton lumineux.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <!-- TÉLÉPHONES PORTABLES -->
+            <div class="product-card" data-group="cuisine" data-sub="telephone">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="telephone-1.jpg" alt="Nokia 105 noir double SIM">
+                <span class="badge">CUISINE & ÉLECTRO - TÉLÉPHONE PORTABLE</span>
+                <h3>Nokia 105 Noir (Double SIM)</h3>
+                <p>Téléphone à touches classique noir, fiable, pratique et double SIM pour appels et SMS.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="cuisine" data-sub="telephone">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="telephone-2.jpg" alt="Nokia 3310 bleu turquoise">
+                <span class="badge">CUISINE & ÉLECTRO - TÉLÉPHONE PORTABLE</span>
+                <h3>Nokia 3310 Bleu Turquoise</h3>
+                <p>Téléphone à touches design bleu turquoise avec écran couleur et navigation simple.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <!-- FRIGOS (1 à 6) -->
+            <div class="product-card" data-group="cuisine" data-sub="frigos">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="frigo-1.jpg" alt="Frigo 1">
+                <span class="badge">CUISINE - FRIGOS</span>
+                <h3>Frigo 1</h3>
+                <p>Réfrigérateur disponible en stock, détails à confirmer.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="cuisine" data-sub="frigos">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="frigo-2.jpg" alt="Frigo 2">
+                <span class="badge">CUISINE - FRIGOS</span>
+                <h3>Frigo 2</h3>
+                <p>Réfrigérateur disponible en stock, détails à confirmer.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="cuisine" data-sub="frigos">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="frigo-3.jpg" alt="Frigo 3">
+                <span class="badge">CUISINE - FRIGOS</span>
+                <h3>Frigo 3</h3>
+                <p>Réfrigérateur disponible en stock, détails à confirmer.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="cuisine" data-sub="frigos">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="frigo-4.jpg" alt="Frigo 4">
+                <span class="badge">CUISINE - FRIGOS</span>
+                <h3>Frigo 4</h3>
+                <p>Réfrigérateur disponible en stock, détails à confirmer.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="cuisine" data-sub="frigos">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="frigo-5.jpg" alt="Frigo 5">
+                <span class="badge">CUISINE - FRIGOS</span>
+                <h3>Frigo 5</h3>
+                <p>Réfrigérateur disponible en stock, détails à confirmer.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="cuisine" data-sub="frigos">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="frigo-6.jpg" alt="Frigo 6">
+                <span class="badge">CUISINE - FRIGOS</span>
+                <h3>Frigo 6</h3>
+                <p>Réfrigérateur disponible en stock, détails à confirmer.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <!-- BÉBÉ -->
+            <div class="product-card" data-group="bebe" data-sub="jouets">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=500" alt="Jouets éducatifs">
+                <span class="badge">BÉBÉ</span>
+                <h3>Ensemble de jouets éducatifs</h3>
+                <p>Stimule l'imagination et l'éveil des tout-petits.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="bebe" data-sub="jouets">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="jouet-1.jpg" alt="Jouet en bois à bascule et chariot">
+                <span class="badge">BÉBÉ - JOUETS</span>
+                <h3>Jouet à bascule et chariot en bois</h3>
+                <p>Jouet en bois solide et coloré pour enfant.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="bebe" data-sub="jouets">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="jouet-2.jpg" alt="Jouet à bascule rouge en bois">
+                <span class="badge">BÉBÉ - JOUETS</span>
+                <h3>Jouet à bascule rouge en bois</h3>
+                <p>Bascule stable avec bois naturel et assise rouge.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="bebe" data-sub="jouets">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="jouet-3.jpg" alt="Table d'éveil et d'activités">
+                <span class="badge">BÉBÉ - JOUETS</span>
+                <h3>Table d'activité et d'éveil</h3>
+                <p>Jouet interactif avec boutons, formes et activités pour tout-petits.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="bebe" data-sub="doudou">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="https://images.unsplash.com/photo-1563089145-599997674d42?w=500" alt="Grand nounours">
+                <span class="badge">BÉBÉ</span>
+                <h3>Grand nounours moelleux</h3>
+                <p>Doux, sécurisé et parfait pour les câlins.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="bebe" data-sub="doudou">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="tigre-1.jpg" alt="Peluche grand tigre face">
+                <span class="badge">BÉBÉ</span>
+                <h3>Grande peluche tigre</h3>
+                <p>Peluche douce et imposante pour petits et grands.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="bebe" data-sub="doudou">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="tigre-2.jpg" alt="Peluche grand tigre profil">
+                <span class="badge">BÉBÉ</span>
+                <h3>Grande peluche tigre allongé</h3>
+                <p>Matière moelleuse et finitions soignées.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="bebe" data-sub="doudou">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="doudou-1.jpg" alt="Lot de trois ours en peluche marron">
+                <span class="badge">BÉBÉ - DOUDOUS ET NOUNOURS</span>
+                <h3>Lot de 3 ours en peluche marron</h3>
+                <p>Trois nounours en peluche marron doux, dont un avec nœud et un avec petit pull.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <!-- LOISIRS -->
+            <div class="product-card" data-group="loisirs" data-sub="sport">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500" alt="Haltères et fitness">
+                <span class="badge">LOISIRS</span>
+                <h3>Kit d'haltères ajustables</h3>
+                <p>Parfait pour garder la forme à la maison.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="loisirs" data-sub="sport">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="sport-1.jpg" alt="Vélo elliptique Powerpeak Energy Line">
+                <span class="badge">LOISIRS - APPAREILS DE SPORT</span>
+                <h3>Vélo elliptique Powerpeak Energy Line</h3>
+                <p>Appareil de cardio et renforcement musculaire à domicile.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="loisirs" data-sub="sport">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="sport-2.jpg" alt="Vélo elliptique Formula">
+                <span class="badge">LOISIRS - APPAREILS DE SPORT</span>
+                <h3>Vélo elliptique Formula</h3>
+                <p>Équipement sportif compact pour entraînement cardio.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="loisirs" data-sub="sport">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="sport-3.jpg" alt="Console Formula pour appareil de sport">
+                <span class="badge">LOISIRS - APPAREILS DE SPORT</span>
+                <h3>Console Formula d'entraînement</h3>
+                <p>Tableau de commande avec boutons Mode, Pulse Recovery et Start/Stop.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="loisirs" data-sub="sport">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="sport-4.jpg" alt="Appareils elliptiques et vélo Formula Powerpeak">
+                <span class="badge">LOISIRS - APPAREILS DE SPORT</span>
+                <h3>Ensemble appareils cardio Formula & Powerpeak</h3>
+                <p>Équipements de fitness disponibles pour entraînement complet.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="loisirs" data-sub="sport">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="sport-5.jpg" alt="Console et guidon Powerpeak">
+                <span class="badge">LOISIRS - APPAREILS DE SPORT</span>
+                <h3>Appareil elliptique Powerpeak avec console</h3>
+                <p>Écran de suivi avec fonctions Mode, Body Fat et Recovery.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="loisirs" data-sub="sport">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="sport-6.jpg" alt="Mini pédalier de fitness">
+                <span class="badge">LOISIRS - APPAREILS DE SPORT</span>
+                <h3>Mini pédalier de fitness</h3>
+                <p>Pédalier compact avec molette de réglage pour jambes et bras.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="loisirs" data-sub="sport">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="sport-7.jpg" alt="Haltères bleus HeimSport">
+                <span class="badge">LOISIRS - APPAREILS DE SPORT</span>
+                <h3>Haltères bleus HeimSport</h3>
+                <p>Paire d'haltères ergonomiques pour musculation et remise en forme.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="loisirs" data-sub="sport">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="sport-8.jpg" alt="Vélo d'appartement Symex">
+                <span class="badge">LOISIRS - APPAREILS DE SPORT</span>
+                <h3>Vélo d'appartement Symex</h3>
+                <p>Vélo fixe avec selle réglable et pédales à sangles.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="loisirs" data-sub="sport">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="sport-9.jpg" alt="Appareil abdominaux AbSwing">
+                <span class="badge">LOISIRS - APPAREILS DE SPORT</span>
+                <h3>Appareil d'abdominaux AbSwing</h3>
+                <p>Structure légère avec assise rouge pour travail abdominal.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="loisirs" data-sub="sport">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="sport-10.jpg" alt="Raquette de tennis Wilson rouge, noire et blanche avec balle jaune">
+                <span class="badge">LOISIRS - APPAREILS DE SPORT</span>
+                <h3>Raquette de tennis Wilson et balle</h3>
+                <p>Raquette de tennis rouge, noire et blanche avec grip blanc et balle jaune fluo Wilson.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="loisirs" data-sub="massage">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=500" alt="Appareil de massage">
+                <span class="badge">LOISIRS</span>
+                <h3>Pistolet de massage musculaire</h3>
+                <p>Détente et récupération rapide après l'effort.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <!-- PNEUS -->
+            <div class="product-card" data-group="pneus" data-sub="pneus">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=500" alt="Pneu voiture">
+                <span class="badge">PNEUS</span>
+                <h3>Pneu auto haute performance</h3>
+                <p>Excellente adhérence et durabilité sur route.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="pneus" data-sub="pneus">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=500" alt="Pneu SUV">
+                <span class="badge">PNEUS</span>
+                <h3>Pneu tout-terrain SUV robuste</h3>
+                <p>Conçu pour résister aux pistes et longs trajets.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="pneus" data-sub="pneus">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="pneu-3-15.jpg" alt="Pneu 3.15">
+                <span class="badge">PNEUS</span>
+                <h3>Pneu 3.15</h3>
+                <p>Modèle robuste et fiable pour usage quotidien.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="pneus" data-sub="pneus">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="pneu-315-80-r22-5.jpg" alt="Pneu 315/80 R 22.5 à crampons">
+                <span class="badge">PNEUS</span>
+                <h3>Pneu 315/80 R 22.5 renforcé</h3>
+                <p>Dimension 315/80 R 22.5 avec sculptures profondes pour charges lourdes.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="pneus" data-sub="pneus">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="pneu-pile-rainures.jpg" alt="Pneu à rainures longitudinales">
+                <span class="badge">PNEUS</span>
+                <h3>Pneu poids lourd à rainures</h3>
+                <p>Profil à rainures et lamelles adapté aux trajets routiers réguliers.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="pneus" data-sub="pneus">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="pneu-fleetmaster-bridgestone.jpg" alt="Pneu Fleetmaster et Bridgestone">
+                <span class="badge">PNEUS</span>
+                <h3>Pneu Fleetmaster / Bridgestone</h3>
+                <p>Modèle robuste à gros pavés pour chantiers et transport lourd.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="pneus" data-sub="pneus">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="pneu-blocs-route.jpg" alt="Pneu à blocs mixtes">
+                <span class="badge">PNEUS</span>
+                <h3>Pneu à sculptures mixtes</h3>
+                <p>Bande de roulement à blocs adhérents pour usage polyvalent.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="pneus" data-sub="pneus">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="pneu-nt-wtd.jpg" alt="Pneu NT WTD">
+                <span class="badge">PNEUS</span>
+                <h3>Pneu NT WTD haute résistance</h3>
+                <p>Carcasse solide et rainures stables pour camions et remorques.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="pneus" data-sub="pneus">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="pneu-sculptures-lourdes.jpg" alt="Pneu à sculptures profondes">
+                <span class="badge">PNEUS</span>
+                <h3>Pneu poids lourd à crampons</h3>
+                <p>Adhérence renforcée sur routes et terrains exigeants.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="pneus" data-sub="pneus">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="pneu-x-works-hd.jpg" alt="Pneu X Works HD 315/80">
+                <span class="badge">PNEUS</span>
+                <h3>Pneu X Works HD (315/80)</h3>
+                <p>Modèle renforcé conçu pour résister aux chocs et charges soutenues.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="pneus" data-sub="pneus">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="pneu-lot-marquages.jpg" alt="Pneu à blocs hexagonaux">
+                <span class="badge">PNEUS</span>
+                <h3>Pneu à blocs renforcés</h3>
+                <p>Sculpture résistante à l'usure pour utilitaires et poids lourds.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="pneus" data-sub="pneus">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <img src="pneu-chevrons-blocs.jpg" alt="Pneu à chevrons et pavés">
+                <span class="badge">PNEUS</span>
+                <h3>Pneu à chevrons tout-terrain</h3>
+                <p>Motricité fiable sur sols meubles, pistes et longs parcours.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="empty-state" id="emptyState" style="display:none;">
+                <div>Aucun article ne correspond à votre recherche.</div>
+                <button type="button" class="btn-empty-special" id="emptyStateSpecialBtn">✨ Faire une commande spéciale</button>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://api.whatsapp.com/send/?phone=22953807295&text=Bonjour,%20je%20souhaite%20avoir%20plus%20d'informations" class="whatsapp-float" target="_blank" title="Contactez-nous sur WhatsApp">
+        💬
+    </a>
+
+    <footer>
+        <p>Contactez-nous directement sur WhatsApp : +229 53807295</p>
+        <p style="margin-top: 5px;">Propulsé par ESTA SHOP - Tous droits réservés</p>
+        <p style="margin-top: 5px;"><em>Designed & Developed by CKP Technologie</em></p>
+    </footer>
+
+    <!-- Aperçu agrandi modéré au survol -->
+    <div class="hover-preview-overlay" id="hoverPreviewOverlay" aria-hidden="true">
+        <img class="hover-preview-img" id="hoverPreviewImg" src="" alt="Aperçu agrandi">
+    </div>
+
+    <script>
+        const WHATSAPP_PHONE = '22953807295';
+        let cart = [];
+        let wishlist = [];
+
+        const cartCountEl = document.getElementById('cartCount');
+        const wishlistCountEl = document.getElementById('wishlistCount');
+        const cartModal = document.getElementById('cartModal');
+        const wishlistModal = document.getElementById('wishlistModal');
+        const specialOrderModal = document.getElementById('specialOrderModal');
+        const specialOrderForm = document.getElementById('specialOrderForm');
+        const qrModal = document.getElementById('qrModal');
+        const cartItemsList = document.getElementById('cartItemsList');
+        const wishlistItemsList = document.getElementById('wishlistItemsList');
+        const checkoutWhatsappBtn = document.getElementById('checkoutWhatsappBtn');
+        const shareWishlistWhatsappBtn = document.getElementById('shareWishlistWhatsappBtn');
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const searchInput = document.getElementById('searchInput');
+        const emptyState = document.getElementById('emptyState');
+        const productCards = Array.from(document.querySelectorAll('.product-card'));
+        const hoverPreviewOverlay = document.getElementById('hoverPreviewOverlay');
+        const hoverPreviewImg = document.getElementById('hoverPreviewImg');
+
+        function showHoverPreview(sourceImg) {
+            if (!sourceImg || !sourceImg.src) return;
+            hoverPreviewImg.src = sourceImg.src;
+            hoverPreviewImg.alt = sourceImg.alt || 'Aperçu agrandi';
+            hoverPreviewOverlay.classList.add('active');
+        }
+
+        function hideHoverPreview() {
+            hoverPreviewOverlay.classList.remove('active');
+            hoverPreviewImg.src = '';
+        }
+
+        document.querySelectorAll('.product-card img').forEach((img) => {
+            img.addEventListener('mouseenter', () => showHoverPreview(img));
+            img.addEventListener('mouseleave', hideHoverPreview);
+        });
+
+        themeToggleBtn.addEventListener('click', () => {
+            const html = document.documentElement;
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.setAttribute('data-theme', 'light');
+                themeToggleBtn.innerText = '☀️ Mode';
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                themeToggleBtn.innerText = '🌙 Mode';
+            }
+        });
+
+        productCards.forEach((card) => {
+            const btnCart = card.querySelector('.btn-cart');
+            const btnWhatsapp = card.querySelector('.btn-whatsapp');
+            const title = card.querySelector('h3').innerText.trim();
+
+            const msg = `Bonjour, je souhaite commander : ${title}`;
+            btnWhatsapp.href = `https://api.whatsapp.com/send/?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(msg)}`;
+
+            btnCart.addEventListener('click', () => {
+                const existing = cart.find(item => item.title === title);
+                if (existing) {
+                    existing.qty += 1;
+                } else {
+                    cart.push({ title, qty: 1 });
+                }
+                updateCart();
+                
+                btnCart.innerText = "✅ Ajouté !";
+                btnCart.style.backgroundColor = "var(--accent-color)";
+                btnCart.style.color = "#ffffff";
+                setTimeout(() => {
+                    btnCart.innerText = "🛒 Ajouter";
+                    btnCart.style.backgroundColor = "";
+                    btnCart.style.color = "";
+                }, 1000);
+            });
+        });
+
+        function updateCart() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            cartCountEl.innerText = totalQty;
+            if (cart.length === 0) {
+                cartItemsList.innerHTML = '<li style="text-align: center; color: var(--text-muted);">Votre panier est vide</li>';
+                checkoutWhatsappBtn.style.display = 'none';
+                return;
+            }
+
+            cartItemsList.innerHTML = '';
+            let whatsappText = "Bonjour, je souhaite commander les articles suivants :\n";
+
+            cart.forEach((item, index) => {
+                whatsappText += `- ${item.title} (x${item.qty})\n`;
+
+                const li = document.createElement('li');
+                li.innerHTML = `<span>${item.title} <strong>(x${item.qty})</strong></span> <span><button class="btn-remove" onclick="removeCartItem(${index})">X</button></span>`;
+                cartItemsList.appendChild(li);
+            });
+
+            checkoutWhatsappBtn.href = `https://api.whatsapp.com/send/?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(whatsappText)}`;
+            checkoutWhatsappBtn.style.display = 'block';
+        }
+
+        window.removeCartItem = function(index) {
+            cart.splice(index, 1);
+            updateCart();
+        };
+
+        window.toggleWishlist = function(btn) {
+            const card = btn.closest('.product-card');
+            const title = card.querySelector('h3').innerText.trim();
+
+            const index = wishlist.findIndex(item => item.title === title);
+            if (index > -1) {
+                wishlist.splice(index, 1);
+                btn.innerText = "🤍";
+            } else {
+                wishlist.push({ title });
+                btn.innerText = "❤️";
+            }
+            wishlistCountEl.innerText = wishlist.length;
+            updateWishlist();
+        };
+
+        function updateWishlist() {
+            if (wishlist.length === 0) {
+                wishlistItemsList.innerHTML = '<li style="text-align: center; color: var(--text-muted);">Aucun favori enregistré</li>';
+                shareWishlistWhatsappBtn.style.display = 'none';
+                return;
+            }
+            wishlistItemsList.innerHTML = '';
+            let wishlistText = "Bonjour, voici mes articles favoris sur ESTA SHOP :\n";
+
+            wishlist.forEach((item, index) => {
+                wishlistText += `- ${item.title}\n`;
+                const li = document.createElement('li');
+                li.innerHTML = `<span>${item.title}</span> <span><button class="btn-remove" onclick="removeWishlistItem(${index})">X</button></span>`;
+                wishlistItemsList.appendChild(li);
+            });
+
+            shareWishlistWhatsappBtn.href = `https://api.whatsapp.com/send/?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(wishlistText)}`;
+            shareWishlistWhatsappBtn.style.display = 'block';
+        }
+
+        window.removeWishlistItem = function(index) {
+            const removedTitle = wishlist[index]?.title;
+            wishlist.splice(index, 1);
+            if (removedTitle) {
+                productCards.forEach(card => {
+                    if (card.querySelector('h3').innerText.trim() === removedTitle) {
+                        card.querySelector('.btn-wishlist').innerText = "🤍";
+                    }
+                });
+            }
+            wishlistCountEl.innerText = wishlist.length;
+            updateWishlist();
+        };
+
+        function syncEmptyState() {
+            const visibleCount = productCards.filter(card => card.style.display !== 'none').length;
+            if (emptyState) {
+                emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+            }
+        }
+
+        function openSpecialOrderModal(prefillItem = '') {
+            const itemInput = document.getElementById('specialItemName');
+            if (prefillItem && !itemInput.value.trim()) {
+                itemInput.value = prefillItem;
+            }
+            specialOrderModal.style.display = 'flex';
+        }
+
+        function closeSpecialOrderModal() {
+            specialOrderModal.style.display = 'none';
+        }
+
+        document.getElementById('openCartBtn').addEventListener('click', () => cartModal.style.display = 'flex');
+        document.getElementById('closeCartBtn').addEventListener('click', () => cartModal.style.display = 'none');
+        document.getElementById('openWishlistBtn').addEventListener('click', () => wishlistModal.style.display = 'flex');
+        document.getElementById('closeWishlistBtn').addEventListener('click', () => wishlistModal.style.display = 'none');
+        document.getElementById('openSpecialOrderBtn').addEventListener('click', () => openSpecialOrderModal());
+        document.getElementById('closeSpecialOrderBtn').addEventListener('click', closeSpecialOrderModal);
+        document.getElementById('emptyStateSpecialBtn').addEventListener('click', () => {
+            openSpecialOrderModal(searchInput.value.trim());
+        });
+        document.getElementById('openQrModalBtn').addEventListener('click', () => qrModal.style.display = 'flex');
+        document.getElementById('closeQrModalBtn').addEventListener('click', () => qrModal.style.display = 'none');
+
+        specialOrderForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const clientName = document.getElementById('specialClientName').value.trim();
+            const itemName = document.getElementById('specialItemName').value.trim();
+            const details = document.getElementById('specialDetails').value.trim() || 'Aucun détail supplémentaire';
+            const location = document.getElementById('specialLocation').value.trim();
+
+            const specialMessage =
+                "Bonjour ESTA SHOP, je souhaite faire une *COMMANDE SPÉCIALE* (article hors catalogue) :\n\n" +
+                `• Nom : ${clientName}\n` +
+                `• Article recherché : ${itemName}\n` +
+                `• Détails / Budget : ${details}\n` +
+                `• Lieu de livraison : ${location}`;
+
+            const whatsappUrl = `https://api.whatsapp.com/send/?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(specialMessage)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            specialOrderForm.reset();
+            closeSpecialOrderModal();
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === cartModal) cartModal.style.display = 'none';
+            if (e.target === wishlistModal) wishlistModal.style.display = 'none';
+            if (e.target === specialOrderModal) closeSpecialOrderModal();
+            if (e.target === qrModal) qrModal.style.display = 'none';
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                cartModal.style.display = 'none';
+                wishlistModal.style.display = 'none';
+                closeSpecialOrderModal();
+                qrModal.style.display = 'none';
+            }
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase().trim();
+            productCards.forEach(card => {
+                const title = card.querySelector('h3').innerText.toLowerCase();
+                const desc = card.querySelector('p').innerText.toLowerCase();
+                if (title.includes(term) || desc.includes(term)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            syncEmptyState();
+        });
+
+        // Gestion des filtres
+        const groupButtons = document.querySelectorAll('.filter-btn');
+        const subButtons = document.querySelectorAll('.sub-filter-btn');
+
+        const shoeDropdownContainer = document.getElementById('shoeDropdownContainer');
+        const watchDropdownContainer = document.getElementById('watchDropdownContainer');
+        const clothesDropdownContainer = document.getElementById('clothesDropdownContainer');
+
+        const shoeSelect = document.getElementById('shoeSelect');
+        const watchSelect = document.getElementById('watchSelect');
+        const clothesSelect = document.getElementById('clothesSelect');
+
+        function resetDropdowns() {
+            shoeDropdownContainer.classList.remove('visible');
+            watchDropdownContainer.classList.remove('visible');
+            clothesDropdownContainer.classList.remove('visible');
+            shoeSelect.value = 'all-shoes';
+            watchSelect.value = 'all-watches';
+            clothesSelect.value = 'all-clothes';
+        }
+
+        groupButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                groupButtons.forEach(btn => btn.classList.remove('active'));
+                subButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                searchInput.value = '';
+                resetDropdowns();
+
+                const group = button.getAttribute('data-group');
+
+                subButtons.forEach(subBtn => {
+                    if (group === 'all' || subBtn.getAttribute('data-group') === group) {
+                        subBtn.classList.add('visible');
+                    } else {
+                        subBtn.classList.remove('visible');
+                    }
+                });
+
+                productCards.forEach(card => {
+                    if (group === 'all' || card.getAttribute('data-group') === group) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                syncEmptyState();
+            });
+        });
+
+        subButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                subButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                searchInput.value = '';
+                resetDropdowns();
+
+                const sub = button.getAttribute('data-sub');
+
+                if (sub === 'chaussure') {
+                    shoeDropdownContainer.classList.add('visible');
+                } else if (sub === 'montre') {
+                    watchDropdownContainer.classList.add('visible');
+                } else if (sub === 'vetement') {
+                    clothesDropdownContainer.classList.add('visible');
+                }
+
+                productCards.forEach(card => {
+                    if (card.getAttribute('data-sub') === sub || card.getAttribute('data-sub').startsWith(sub + '-')) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                syncEmptyState();
+            });
+        });
+
+        shoeSelect.addEventListener('change', (e) => filterByDropdown(e.target.value, 'chaussure'));
+        watchSelect.addEventListener('change', (e) => filterByDropdown(e.target.value, 'montre'));
+        clothesSelect.addEventListener('change', (e) => filterByDropdown(e.target.value, 'vetement'));
+
+        function filterByDropdown(value, fallbackPrefix) {
+            productCards.forEach(card => {
+                const cardSub = card.getAttribute('data-sub');
+                if (value.includes('all')) {
+                    card.style.display = (cardSub === fallbackPrefix || cardSub.startsWith(fallbackPrefix + '-')) ? 'flex' : 'none';
+                } else {
+                    card.style.display = (cardSub === value) ? 'flex' : 'none';
+                }
+            });
+            syncEmptyState();
+        }
+    </script>
+</body>
+</html>
