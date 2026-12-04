@@ -445,10 +445,35 @@
             z-index: 50;
         }
 
+        .product-thumb-box {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .product-thumb-box img,
+        .product-thumb-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-thumb-box img {
+            cursor: zoom-in;
+        }
+
+        .product-thumb-box video {
+            cursor: pointer;
+        }
+
         .btn-wishlist {
             position: absolute;
-            top: 24px;
-            right: 24px;
+            top: 10px;
+            right: 10px;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             font-size: 1.2rem;
@@ -461,18 +486,27 @@
             justify-content: center;
             box-shadow: 0 2px 8px var(--shadow-color);
             transition: 0.2s;
-            z-index: 3;
+            z-index: 4;
         }
         .btn-wishlist:hover { transform: scale(1.1); background: rgba(255,255,255,0.1); }
 
-        .product-card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 10px;
-            position: relative;
-            z-index: 2;
-            cursor: zoom-in;
+        /* Petit panneau "Sur commande uniquement" sur la vignette */
+        .order-only-panel {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            background: rgba(15, 23, 42, 0.9);
+            color: #f8fafc;
+            border: 1px solid rgba(56, 189, 248, 0.75);
+            padding: 5px 10px;
+            border-radius: 7px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+            z-index: 3;
+            pointer-events: none;
         }
 
         /* Aperçu agrandi modéré laissant voir le site */
@@ -800,7 +834,9 @@
             <!-- MODE -->
             <div class="product-card" data-group="mode" data-sub="chapeau">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="d9fcd352a951e46c5a056cc7edd2a4257e43720d.jpg" alt="Assortiment de chapeaux et casquettes">
+                <div class="product-thumb-box">
+                    <img src="d9fcd352a951e46c5a056cc7edd2a4257e43720d.jpg" alt="Assortiment de chapeaux et casquettes">
+                </div>
                 <span class="badge">MODE - CHAPEAU</span>
                 <h3>Assortiment de chapeaux et casquettes</h3>
                 <p>Plusieurs modèles et couleurs de casquettes et chapeaux disponibles.</p>
@@ -810,7 +846,9 @@
 
             <div class="product-card" data-group="mode" data-sub="chaussure-homme">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500" alt="Chaussures cuir homme">
+                <div class="product-thumb-box">
+                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500" alt="Chaussures cuir homme">
+                </div>
                 <span class="badge">MODE - HOMME</span>
                 <h3>Chaussures de ville en cuir</h3>
                 <p>Élégantes et confortables pour le bureau.</p>
@@ -820,7 +858,9 @@
 
             <div class="product-card" data-group="mode" data-sub="chaussure-femme">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500" alt="Escarpins">
+                <div class="product-thumb-box">
+                    <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500" alt="Escarpins">
+                </div>
                 <span class="badge">MODE - FEMME</span>
                 <h3>Escarpins élégants</h3>
                 <p>Parfaits pour vos grandes occasions.</p>
@@ -830,7 +870,9 @@
 
             <div class="product-card" data-group="mode" data-sub="chaussure-homme">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="chaussure-crampons-1.jpg" alt="Chaussures de football à crampons orange, bleu et noir">
+                <div class="product-thumb-box">
+                    <img src="chaussure-crampons-1.jpg" alt="Chaussures de football à crampons orange, bleu et noir">
+                </div>
                 <span class="badge">MODE - CHAUSSURES</span>
                 <h3>Chaussures de football à crampons orange et bleu</h3>
                 <p>Modèle dynamique à lacets et semelle à crampons avec motifs géométriques.</p>
@@ -838,10 +880,111 @@
                 <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
             </div>
 
+            <div class="product-card" data-group="mode" data-sub="chaussure">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-thumb-box">
+                    <span class="order-only-panel">📦 Sur commande uniquement</span>
+                    <img src="IMG-20261202-WA0121.jpg" alt="Baskets New Balance 740 beige et rose">
+                </div>
+                <span class="badge">MODE - CHAUSSURES</span>
+                <h3>Baskets New Balance 740 beige et rose</h3>
+                <p>Modèle rétro au style sportif avec tige en mesh beige, détails contrastants et lacets rose clair.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="mode" data-sub="chaussure">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-thumb-box">
+                    <span class="order-only-panel">📦 Sur commande uniquement</span>
+                    <img src="IMG-20261202-WA0122.jpg" alt="Baskets New Balance marron et semelle bleu clair">
+                </div>
+                <span class="badge">MODE - CHAUSSURES</span>
+                <h3>Baskets New Balance marron et bleu</h3>
+                <p>Sneakers au design dynamique en tons marron avec semelle sculptée bleu clair.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="mode" data-sub="chaussure">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-thumb-box">
+                    <img src="IMG-20261202-WA0123.jpg" alt="Baskets Asics GT-2160 blanches et argentées">
+                </div>
+                <span class="badge">MODE - CHAUSSURES</span>
+                <h3>Baskets Asics GT-2160 blanches et argentées</h3>
+                <p>Modèle running au style rétro-sport avec mesh blanc respirant et finitions argentées.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="mode" data-sub="chaussure">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-thumb-box">
+                    <span class="order-only-panel">📦 Sur commande uniquement</span>
+                    <img src="IMG-20261202-WA0119.jpg" alt="Baskets New Balance 327 blanches et bordeaux">
+                </div>
+                <span class="badge">MODE - CHAUSSURES</span>
+                <h3>Baskets New Balance 327 blanches et bordeaux</h3>
+                <p>Modèle tendance au look rétro avec empeigne claire, grand logo bordeaux et semelle extérieure crantée.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="mode" data-sub="chaussure">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-thumb-box">
+                    <span class="order-only-panel">📦 Sur commande uniquement</span>
+                    <video class="shoe-hover-video" muted loop playsinline preload="metadata">
+                        <source src="video_1.mp4" type="video/mp4">
+                        Votre navigateur ne supporte pas la lecture vidéo.
+                    </video>
+                </div>
+                <span class="badge">MODE - CHAUSSURES</span>
+                <h3>Vidéo vitrine baskets & sneakers (36-39)</h3>
+                <p>Aperçu vidéo en rayon de modèles Adidas, Nike et Jordan. Passez le curseur pour lancer la lecture.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="mode" data-sub="chaussure">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-thumb-box">
+                    <span class="order-only-panel">📦 Sur commande uniquement</span>
+                    <video class="shoe-hover-video" muted loop playsinline preload="metadata">
+                        <source src="video_2.mp4" type="video/mp4">
+                        Votre navigateur ne supporte pas la lecture vidéo.
+                    </video>
+                </div>
+                <span class="badge">MODE - CHAUSSURES</span>
+                <h3>Vidéo vitrine sneakers New Balance</h3>
+                <p>Présentation en rayon de plusieurs modèles New Balance. Passez le curseur pour lancer la lecture.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="mode" data-sub="chaussure">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-thumb-box">
+                    <span class="order-only-panel">📦 Sur commande uniquement</span>
+                    <video class="shoe-hover-video" muted loop playsinline preload="metadata">
+                        <source src="video_3.mp4" type="video/mp4">
+                        Votre navigateur ne supporte pas la lecture vidéo.
+                    </video>
+                </div>
+                <span class="badge">MODE - CHAUSSURES</span>
+                <h3>Vidéo vitrine baskets Adidas, Converse & sabots</h3>
+                <p>Aperçu vidéo en rayon de modèles Adidas, Converse et sabots. Passez le curseur pour lancer la lecture.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
             <!-- MAISON -->
             <div class="product-card" data-group="maison" data-sub="pot-fleur">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=500" alt="Pot de fleur design">
+                <div class="product-thumb-box">
+                    <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=500" alt="Pot de fleur design">
+                </div>
                 <span class="badge">MAISON</span>
                 <h3>Pot de fleur design scandinave</h3>
                 <p>Idéal pour sublimer votre salon ou balcon.</p>
@@ -851,7 +994,9 @@
 
             <div class="product-card" data-group="maison" data-sub="pot-fleur">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="WhatsApp Image 2026-12-01 at 12.28.47 (1).jpeg" alt="Pot de fleur en terre cuite">
+                <div class="product-thumb-box">
+                    <img src="WhatsApp Image 2026-12-01 at 12.28.47 (1).jpeg" alt="Pot de fleur en terre cuite">
+                </div>
                 <span class="badge">MAISON - POT DE FLEUR</span>
                 <h3>Pot de fleur en terre cuite</h3>
                 <p>Pot classique en terre cuite avec rebord arrondi pour plantes d'intérieur ou d'extérieur.</p>
@@ -861,7 +1006,9 @@
 
             <div class="product-card" data-group="maison" data-sub="pot-fleur">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="WhatsApp Image 2026-12-01 at 12.28.47.jpeg" alt="Pot de fleur cannelé avec soucoupe et plante fleurie">
+                <div class="product-thumb-box">
+                    <img src="WhatsApp Image 2026-12-01 at 12.28.47.jpeg" alt="Pot de fleur cannelé avec soucoupe et plante fleurie">
+                </div>
                 <span class="badge">MAISON - POT DE FLEUR</span>
                 <h3>Pot de fleur cannelé avec soucoupe</h3>
                 <p>Pot rainuré en terre cuite avec coupelle assortie et composition florale.</p>
@@ -871,7 +1018,9 @@
 
             <div class="product-card" data-group="maison" data-sub="chandelier">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=500" alt="Chandelier moderne">
+                <div class="product-thumb-box">
+                    <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=500" alt="Chandelier moderne">
+                </div>
                 <span class="badge">MAISON</span>
                 <h3>Chandelier doré chic</h3>
                 <p>Créez une ambiance chaleureuse et lumineuse.</p>
@@ -881,7 +1030,9 @@
 
             <div class="product-card" data-group="maison" data-sub="chandelier">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="chandelier-porcelaine.jpg" alt="Chandelier en porcelaine">
+                <div class="product-thumb-box">
+                    <img src="chandelier-porcelaine.jpg" alt="Chandelier en porcelaine">
+                </div>
                 <span class="badge">MAISON - CHANDELIER</span>
                 <h3>Chandelier en porcelaine</h3>
                 <p>Chandeliers blancs élégants pour décorer votre intérieur.</p>
@@ -891,7 +1042,9 @@
 
             <div class="product-card" data-group="maison" data-sub="divan">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="divan-4-places-cuir.jpg" alt="Divans 4 place en cuir">
+                <div class="product-thumb-box">
+                    <img src="divan-4-places-cuir.jpg" alt="Divans 4 place en cuir">
+                </div>
                 <span class="badge">MAISON - DIVANS</span>
                 <h3>Divans 4 place en cuir</h3>
                 <p>Ensemble spacieux et confortable en cuir pour votre salon.</p>
@@ -899,9 +1052,23 @@
                 <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
             </div>
 
+            <div class="product-card" data-group="maison" data-sub="meuble">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-thumb-box">
+                    <img src="IMG-20261130-WA0030.jpg" alt="Assortiment de meubles, canapés, commodes et tables">
+                </div>
+                <span class="badge">MAISON - MEUBLES</span>
+                <h3>Assortiment de meubles et canapés</h3>
+                <p>Sélection de canapés, fauteuil, table en bois, commode à motifs et armoires de rangement.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
             <div class="product-card" data-group="maison" data-sub="verrerie">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="verrerie-1.jpg" alt="Verre de table">
+                <div class="product-thumb-box">
+                    <img src="verrerie-1.jpg" alt="Verre de table">
+                </div>
                 <span class="badge">MAISON - VERRERIE</span>
                 <h3>Verre de table</h3>
                 <p>Verres et pièces en verre pour la table et le service.</p>
@@ -911,7 +1078,9 @@
 
             <div class="product-card" data-group="maison" data-sub="tableau-art">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=500" alt="Tableau d'art mural">
+                <div class="product-thumb-box">
+                    <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=500" alt="Tableau d'art mural">
+                </div>
                 <span class="badge">MAISON - TABLEAUX D'ART</span>
                 <h3>Tableau d'art décoratif</h3>
                 <p>Apportez une touche artistique et élégante à vos murs.</p>
@@ -921,7 +1090,9 @@
 
             <div class="product-card" data-group="maison" data-sub="tableau-art">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="tableau-1.jpg" alt="Tableau encadré et cadres muraux">
+                <div class="product-thumb-box">
+                    <img src="tableau-1.jpg" alt="Tableau encadré et cadres muraux">
+                </div>
                 <span class="badge">MAISON - TABLEAUX D'ART</span>
                 <h3>Tableau encadré et cadres muraux</h3>
                 <p>Tableau décoratif sous film protecteur accompagné de cadres variés.</p>
@@ -931,7 +1102,9 @@
 
             <div class="product-card" data-group="maison" data-sub="tableau-art">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="tableau-2.jpg" alt="Tableaux muraux carte du monde et cadres">
+                <div class="product-thumb-box">
+                    <img src="tableau-2.jpg" alt="Tableaux muraux carte du monde et cadres">
+                </div>
                 <span class="badge">MAISON - TABLEAUX D'ART</span>
                 <h3>Assortiment tableaux, carte et cadres</h3>
                 <p>Tableaux muraux, grande carte décorative, cadres et miroirs.</p>
@@ -941,7 +1114,9 @@
 
             <div class="product-card" data-group="maison" data-sub="tableau-art">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="tableau-3.jpg" alt="Toiles d'art et cadres décoratifs">
+                <div class="product-thumb-box">
+                    <img src="tableau-3.jpg" alt="Toiles d'art et cadres décoratifs">
+                </div>
                 <span class="badge">MAISON - TABLEAUX D'ART</span>
                 <h3>Collection toiles d'art et cadres</h3>
                 <p>Peintures sur toile, affiches décoratives et cadres assortis.</p>
@@ -952,7 +1127,9 @@
             <!-- MAISON - AUTRE -->
             <div class="product-card" data-group="maison" data-sub="autre">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="WhatsApp Image 2026-12-01 at 12.28.47 (2).jpeg" alt="Tapis shaggy gris et tapis à motifs orangés">
+                <div class="product-thumb-box">
+                    <img src="WhatsApp Image 2026-12-01 at 12.28.47 (2).jpeg" alt="Tapis shaggy gris et tapis à motifs orangés">
+                </div>
                 <span class="badge">MAISON - AUTRE</span>
                 <h3>Tapis shaggy gris et tapis à motifs orangés</h3>
                 <p>Tapis moelleux à poils longs gris/taupe et tapis décoratif orangé à motifs.</p>
@@ -962,7 +1139,9 @@
 
             <div class="product-card" data-group="maison" data-sub="autre">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="autre-1.jpg" alt="Bouchons de bouteille sculptés">
+                <div class="product-thumb-box">
+                    <img src="autre-1.jpg" alt="Bouchons de bouteille sculptés">
+                </div>
                 <span class="badge">MAISON - AUTRE</span>
                 <h3>Bouchons de bouteille sculptés (lot de 2)</h3>
                 <p>Bouchons en liège surmontés de bustes sculptés aux expressions détaillées.</p>
@@ -972,7 +1151,9 @@
 
             <div class="product-card" data-group="maison" data-sub="autre">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="autre-2.jpg" alt="Paire de sabots décoratifs sur socle bois">
+                <div class="product-thumb-box">
+                    <img src="autre-2.jpg" alt="Paire de sabots décoratifs sur socle bois">
+                </div>
                 <span class="badge">MAISON - AUTRE</span>
                 <h3>Paire de sabots décoratifs sur socle</h3>
                 <p>Pièces décoratives montées sur socles en bois avec fourrure fauve et sabots noirs.</p>
@@ -982,7 +1163,9 @@
 
             <div class="product-card" data-group="maison" data-sub="autre">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="autre-3.jpg" alt="Racine et bois flotté sculpté décoratif">
+                <div class="product-thumb-box">
+                    <img src="autre-3.jpg" alt="Racine et bois flotté sculpté décoratif">
+                </div>
                 <span class="badge">MAISON - AUTRE</span>
                 <h3>Bois flotté sculpté décoratif</h3>
                 <p>Pièce naturelle en bois brut aux formes organiques et nervures marquées.</p>
@@ -992,7 +1175,9 @@
 
             <div class="product-card" data-group="maison" data-sub="autre">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="autre-4.jpg" alt="Figurine romantique en porcelaine">
+                <div class="product-thumb-box">
+                    <img src="autre-4.jpg" alt="Figurine romantique en porcelaine">
+                </div>
                 <span class="badge">MAISON - AUTRE</span>
                 <h3>Figurine romantique en porcelaine</h3>
                 <p>Statuette en porcelaine peinte à la main avec fleurs en relief et touches dorées.</p>
@@ -1002,7 +1187,9 @@
 
             <div class="product-card" data-group="maison" data-sub="autre">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="autre-5.jpg" alt="Guirlande lumineuse à câble noir">
+                <div class="product-thumb-box">
+                    <img src="autre-5.jpg" alt="Guirlande lumineuse à câble noir">
+                </div>
                 <span class="badge">MAISON - AUTRE</span>
                 <h3>Guirlande lumineuse à câble noir</h3>
                 <p>Guirlande électrique à câble noir avec boîtier de contrôle pour décoration lumineuse.</p>
@@ -1012,7 +1199,9 @@
 
             <div class="product-card" data-group="maison" data-sub="autre">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="autre-6.jpg" alt="Couronne décorative ambrée et perles">
+                <div class="product-thumb-box">
+                    <img src="autre-6.jpg" alt="Couronne décorative ambrée et perles">
+                </div>
                 <span class="badge">MAISON - AUTRE</span>
                 <h3>Couronne décorative ambrée et perles</h3>
                 <p>Couronne circulaire ornée de perles ambrées, petites fleurs et touches nacrées.</p>
@@ -1022,7 +1211,9 @@
 
             <div class="product-card" data-group="maison" data-sub="autre">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="autre-7.jpg" alt="Coffret guirlande 100 LED blanc intérieur">
+                <div class="product-thumb-box">
+                    <img src="autre-7.jpg" alt="Coffret guirlande 100 LED blanc intérieur">
+                </div>
                 <span class="badge">MAISON - AUTRE</span>
                 <h3>Coffret guirlande 100 LED blanc (intérieur)</h3>
                 <p>Guirlande lumineuse 100 LED blanc pour intérieur avec 8 fonctions d'éclairage.</p>
@@ -1032,7 +1223,9 @@
 
             <div class="product-card" data-group="maison" data-sub="autre">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="autre-8.jpg" alt="Guirlande lumineuse boules ajourées métallisées">
+                <div class="product-thumb-box">
+                    <img src="autre-8.jpg" alt="Guirlande lumineuse boules ajourées métallisées">
+                </div>
                 <span class="badge">MAISON - AUTRE</span>
                 <h3>Guirlande lumineuse boules ajourées métallisées</h3>
                 <p>Guirlande décorative avec boules métallisées ajourées et boîtier à piles transparent.</p>
@@ -1042,7 +1235,9 @@
 
             <div class="product-card" data-group="maison" data-sub="autre">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="autre-9.jpg" alt="Lot de 3 balles de tennis jaune fluo">
+                <div class="product-thumb-box">
+                    <img src="autre-9.jpg" alt="Lot de 3 balles de tennis jaune fluo">
+                </div>
                 <span class="badge">MAISON - AUTRE</span>
                 <h3>Lot de 3 balles de tennis jaune fluo</h3>
                 <p>Trois balles de tennis jaune vif en feutre avec coutures claires pour le jeu ou l'entraînement.</p>
@@ -1052,7 +1247,9 @@
 
             <div class="product-card" data-group="maison" data-sub="autre">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="autre-10.jpg" alt="Ensemble ordinateur de bureau HP avec écran, clavier et souris">
+                <div class="product-thumb-box">
+                    <img src="autre-10.jpg" alt="Ensemble ordinateur de bureau HP avec écran, clavier et souris">
+                </div>
                 <span class="badge">MAISON - AUTRE</span>
                 <h3>Ensemble ordinateur de bureau HP</h3>
                 <p>Unité centrale compacte HP avec écran, clavier et souris filaires.</p>
@@ -1062,7 +1259,9 @@
 
             <div class="product-card" data-group="maison" data-sub="autre">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="autre-11.jpg" alt="Unité centrale noire Acer Aspire avec ports avant">
+                <div class="product-thumb-box">
+                    <img src="autre-11.jpg" alt="Unité centrale noire Acer Aspire avec ports avant">
+                </div>
                 <span class="badge">MAISON - AUTRE</span>
                 <h3>Unité centrale Acer Aspire</h3>
                 <p>Tour compacte noire avec connectique frontale USB, lecteur de cartes et audio.</p>
@@ -1072,7 +1271,9 @@
 
             <div class="product-card" data-group="maison" data-sub="autre">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="autre-12.jpg" alt="Unité centrale HP Pavilion Slimline noire et argentée">
+                <div class="product-thumb-box">
+                    <img src="autre-12.jpg" alt="Unité centrale HP Pavilion Slimline noire et argentée">
+                </div>
                 <span class="badge">MAISON - AUTRE</span>
                 <h3>Unité centrale HP Pavilion Slimline</h3>
                 <p>Boîtier fin noir et argent avec lecteur optique, lecteur de cartes et ports avant.</p>
@@ -1080,10 +1281,121 @@
                 <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
             </div>
 
+            <div class="product-card" data-group="maison" data-sub="autre">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-thumb-box">
+                    <img src="IMG-20261130-WA0031.jpg" alt="Fauteuils et chaises pliantes blancs">
+                </div>
+                <span class="badge">MAISON - AUTRE</span>
+                <h3>Fauteuils et chaises pliantes blancs</h3>
+                <p>Assises blanches à lattes avec accoudoirs et modèles pliables pratiques pour extérieur ou détente.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="autre">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-thumb-box">
+                    <img src="IMG-20261204-WA0092.jpg" alt="Support pose téléphone noir sur socle rond">
+                </div>
+                <span class="badge">MAISON - AUTRE</span>
+                <h3>Support pose téléphone noir (socle rond)</h3>
+                <p>Support de bureau noir avec socle circulaire stable pour poser votre smartphone.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="autre">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-thumb-box">
+                    <img src="IMG-20261204-WA0082.jpg" alt="Porte-téléphones réglable vert menthe et noir">
+                </div>
+                <span class="badge">MAISON - AUTRE</span>
+                <h3>Porte-téléphones réglable vert menthe et noir</h3>
+                <p>Supports de table orientables pour smartphone, disponibles en finition vert menthe ou noir.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="autre">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-thumb-box">
+                    <img src="IMG-20261204-WA0083.jpg" alt="Support pose téléphone noir articulé">
+                </div>
+                <span class="badge">MAISON - AUTRE</span>
+                <h3>Support pose téléphone noir articulé</h3>
+                <p>Pose-téléphone de bureau noir au design épuré avec pied pivotant.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="autre">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-thumb-box">
+                    <img src="IMG-20261204-WA0088.jpg" alt="Duo pose-téléphones vert menthe et noir sur bureau">
+                </div>
+                <span class="badge">MAISON - AUTRE</span>
+                <h3>Duo pose-téléphones vert menthe et noir</h3>
+                <p>Supports de bureau inclinables adaptés aux smartphones classiques et modèles pliants.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="autre">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-thumb-box">
+                    <img src="IMG-20261204-WA0089.jpg" alt="Support pose téléphone vert menthe en position horizontale">
+                </div>
+                <span class="badge">MAISON - AUTRE</span>
+                <h3>Support pose téléphone vert menthe</h3>
+                <p>Support pliable vert menthe idéal pour visionner vos vidéos en mode paysage ou portrait.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="autre">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-thumb-box">
+                    <img src="IMG-20261204-WA0091.jpg" alt="Support pose téléphone noir texturé sur socle rond">
+                </div>
+                <span class="badge">MAISON - AUTRE</span>
+                <h3>Support pose téléphone noir texturé</h3>
+                <p>Support de bureau noir à dossier rainuré et base circulaire pour maintien stable du téléphone.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="autre">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-thumb-box">
+                    <span class="order-only-panel">📦 Sur commande uniquement</span>
+                    <img src="IMG-20261204-WA0102.jpg" alt="Écran HP avec clavier, mini PC et accessoires">
+                </div>
+                <span class="badge">MAISON - AUTRE</span>
+                <h3>Ensemble bureau HP et accessoires</h3>
+                <p>Moniteur HP avec clavier, mini unité centrale et accessoires de bureau.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="maison" data-sub="autre">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-thumb-box">
+                    <img src="IMG-20261203-WA0001.jpg" alt="Conteneur maritime MAERSK à vendre">
+                </div>
+                <span class="badge">MAISON - AUTRE</span>
+                <h3>Conteneur maritime MAERSK à vendre</h3>
+                <p>Grand conteneur métallique MAERSK disponible pour stockage, aménagement ou transport.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+            </div>
+
             <!-- CUISINE -->
             <div class="product-card" data-group="cuisine" data-sub="fer">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="IMG-20261130-WA0032.jpg" alt="Lot de 2 fers à repasser vapeur">
+                <div class="product-thumb-box">
+                    <img src="IMG-20261130-WA0032.jpg" alt="Lot de 2 fers à repasser vapeur">
+                </div>
                 <span class="badge">CUISINE - FERS À REPASSER</span>
                 <h3>Lot de 2 fers à repasser vapeur</h3>
                 <p>Un fer à repasser bleu/blanc Philips et un fer blanc/bleu avec câble d'alimentation.</p>
@@ -1093,7 +1405,9 @@
 
             <div class="product-card" data-group="cuisine" data-sub="ustensile">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=500" alt="Set de casseroles">
+                <div class="product-thumb-box">
+                    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=500" alt="Set de casseroles">
+                </div>
                 <span class="badge">CUISINE</span>
                 <h3>Set de casseroles anti-adhésives</h3>
                 <p>Batterie complète pour cuisiner en toute simplicité.</p>
@@ -1103,7 +1417,9 @@
 
             <div class="product-card" data-group="cuisine" data-sub="ustensile">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="ustensile-1.jpg" alt="Coffret de couverts / cuillères dorées style bambou (Brass Plated)">
+                <div class="product-thumb-box">
+                    <img src="ustensile-1.jpg" alt="Coffret de couverts / cuillères dorées style bambou (Brass Plated)">
+                </div>
                 <span class="badge">CUISINE - USTENSILES DE CUISINE</span>
                 <h3>Coffret de couverts / cuillères dorées style bambou (Brass Plated)</h3>
                 <p>Ustensiles de service dorés à manche façon bambou en coffret.</p>
@@ -1113,7 +1429,9 @@
 
             <div class="product-card" data-group="cuisine" data-sub="ustensile">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="ustensile-2.jpg" alt="Coupe ou plat en bois sculpté">
+                <div class="product-thumb-box">
+                    <img src="ustensile-2.jpg" alt="Coupe ou plat en bois sculpté">
+                </div>
                 <span class="badge">CUISINE - USTENSILES DE CUISINE</span>
                 <h3>Coupe en bois sculpté</h3>
                 <p>Ustensile ou plat de service en bois massif travaillé à la main.</p>
@@ -1123,7 +1441,9 @@
 
             <div class="product-card" data-group="cuisine" data-sub="ustensile">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="WhatsApp Image 2026-12-01 at 12.28.46 (1).jpeg" alt="Lot de verres carrés transparents">
+                <div class="product-thumb-box">
+                    <img src="WhatsApp Image 2026-12-01 at 12.28.46 (1).jpeg" alt="Lot de verres carrés transparents">
+                </div>
                 <span class="badge">CUISINE - USTENSILES DE CUISINE</span>
                 <h3>Lot de verres carrés transparents</h3>
                 <p>Verres bas transparents à base carrée au design épuré pour boissons et table.</p>
@@ -1133,7 +1453,9 @@
 
             <div class="product-card" data-group="cuisine" data-sub="ustensile">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="WhatsApp Image 2026-12-01 at 12.28.46.jpeg" alt="Assortiment de verres texturés (ondulé, cannelé, diamants)">
+                <div class="product-thumb-box">
+                    <img src="WhatsApp Image 2026-12-01 at 12.28.46.jpeg" alt="Assortiment de verres texturés (ondulé, cannelé, diamants)">
+                </div>
                 <span class="badge">CUISINE - USTENSILES DE CUISINE</span>
                 <h3>Assortiment de verres texturés</h3>
                 <p>Verres transparents à motifs ondulé, cannelé et diamants pour le service de table.</p>
@@ -1144,7 +1466,9 @@
             <!-- CAFETIÈRES -->
             <div class="product-card" data-group="cuisine" data-sub="cafetiere">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=500" alt="Cafetière express">
+                <div class="product-thumb-box">
+                    <img src="https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=500" alt="Cafetière express">
+                </div>
                 <span class="badge">CUISINE</span>
                 <h3>Cafetière moderne programmable</h3>
                 <p>Pour un réveil plein d'énergie chaque matin.</p>
@@ -1154,7 +1478,9 @@
 
             <div class="product-card" data-group="cuisine" data-sub="cafetiere">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="cafetiere-1.jpg" alt="Cafetière filtre Philips noire avec verseuse en verre">
+                <div class="product-thumb-box">
+                    <img src="cafetiere-1.jpg" alt="Cafetière filtre Philips noire avec verseuse en verre">
+                </div>
                 <span class="badge">CUISINE - CAFETIÈRES</span>
                 <h3>Cafetière filtre Philips noire</h3>
                 <p>Cafetière électrique noire avec verseuse graduée en verre et interrupteur lumineux.</p>
@@ -1164,7 +1490,9 @@
 
             <div class="product-card" data-group="cuisine" data-sub="cafetiere">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="cafetiere-2.jpg" alt="Cafetière Cecotec finition acier inoxydable">
+                <div class="product-thumb-box">
+                    <img src="cafetiere-2.jpg" alt="Cafetière Cecotec finition acier inoxydable">
+                </div>
                 <span class="badge">CUISINE - CAFETIÈRES</span>
                 <h3>Cafetière Cecotec finition inox</h3>
                 <p>Modèle élégant en acier inoxydable et noir avec verseuse en verre et bouton lumineux.</p>
@@ -1175,28 +1503,89 @@
             <!-- TÉLÉPHONES PORTABLES -->
             <div class="product-card" data-group="cuisine" data-sub="telephone">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="telephone-1.jpg" alt="Nokia 105 noir double SIM">
+                <div class="product-thumb-box">
+                    <img src="telephone-1.jpg" alt="Nokia 105 noir double SIM">
+                </div>
                 <span class="badge">CUISINE & ÉLECTRO - TÉLÉPHONE PORTABLE</span>
                 <h3>Nokia 105 Noir (Double SIM)</h3>
                 <p>Téléphone à touches classique noir, fiable, pratique et double SIM pour appels et SMS.</p>
                 <button class="btn-cart">🛒 Ajouter</button>
-                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+                <a href="#" class="btn-whatsapp" target="_blank" rel="noopener noreferrer">💬 Commander</a>
             </div>
 
             <div class="product-card" data-group="cuisine" data-sub="telephone">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="telephone-2.jpg" alt="Nokia 3310 bleu turquoise">
+                <div class="product-thumb-box">
+                    <img src="telephone-2.jpg" alt="Nokia 3310 bleu turquoise">
+                </div>
                 <span class="badge">CUISINE & ÉLECTRO - TÉLÉPHONE PORTABLE</span>
                 <h3>Nokia 3310 Bleu Turquoise</h3>
                 <p>Téléphone à touches design bleu turquoise avec écran couleur et navigation simple.</p>
                 <button class="btn-cart">🛒 Ajouter</button>
-                <a href="#" class="btn-whatsapp" target="_blank">💬 Commander</a>
+                <a href="#" class="btn-whatsapp" target="_blank" rel="noopener noreferrer">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="cuisine" data-sub="telephone">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-thumb-box">
+                    <span class="order-only-panel">📦 Sur commande uniquement</span>
+                    <img src="IMG-20261202-WA0124.jpg" alt="Gamme iPhone 17 et 17 Pro reconditionnés">
+                </div>
+                <span class="badge">CUISINE & ÉLECTRO - TÉLÉPHONE PORTABLE</span>
+                <h3>Gamme iPhone 17 & 17 Pro Reconditionnés</h3>
+                <p>Modèles reconditionnés en excellent état (256 Go et 512 Go) avec garantie 3 ans.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank" rel="noopener noreferrer">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="cuisine" data-sub="telephone">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-thumb-box">
+                    <span class="order-only-panel">📦 Sur commande uniquement</span>
+                    <img src="IMG-20261202-WA0118.jpg" alt="iPad Pro 11 2022 reconditionné 128 Go WiFi">
+                </div>
+                <span class="badge">CUISINE & ÉLECTRO - TÉLÉPHONE PORTABLE</span>
+                <h3>iPad Pro 11 (2022) Reconditionné</h3>
+                <p>Tablette reconditionnée en excellent état, 128 Go, WiFi, garantie 3 ans.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank" rel="noopener noreferrer">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="cuisine" data-sub="telephone">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-thumb-box">
+                    <span class="order-only-panel">📦 Sur commande uniquement</span>
+                    <img src="IMG-20261202-WA0120.jpg" alt="Gamme iPhone 14 Pro et 14 Plus reconditionnés">
+                </div>
+                <span class="badge">CUISINE & ÉLECTRO - TÉLÉPHONE PORTABLE</span>
+                <h3>Gamme iPhone 14 Pro & 14 Plus Reconditionnés</h3>
+                <p>Modèles reconditionnés (128 Go, état bon à excellent) avec garantie 3 ans.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank" rel="noopener noreferrer">💬 Commander</a>
+            </div>
+
+            <div class="product-card" data-group="cuisine" data-sub="telephone">
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-thumb-box">
+                    <span class="order-only-panel">📦 Sur commande uniquement</span>
+                    <video id="phoneShowcaseVideo" muted loop playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer;">
+                        <source src="video_1.mp4" type="video/mp4">
+                        Votre navigateur ne supporte pas la lecture vidéo.
+                    </video>
+                </div>
+                <span class="badge">CUISINE & ÉLECTRO - TÉLÉPHONE PORTABLE</span>
+                <h3>Aperçu vidéo smartphones reconditionnés</h3>
+                <p>Présentation en vitrine de modèles reconditionnés (iPhone 14 Pro, iPhone 14 Plus, Samsung S24 Ultra) avec garantie.</p>
+                <button class="btn-cart">🛒 Ajouter</button>
+                <a href="#" class="btn-whatsapp" target="_blank" rel="noopener noreferrer">💬 Commander</a>
             </div>
 
             <!-- FRIGOS (1 à 6) -->
             <div class="product-card" data-group="cuisine" data-sub="frigos">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="frigo-1.jpg" alt="Frigo 1">
+                <div class="product-thumb-box">
+                    <img src="frigo-1.jpg" alt="Frigo 1">
+                </div>
                 <span class="badge">CUISINE - FRIGOS</span>
                 <h3>Frigo 1</h3>
                 <p>Réfrigérateur disponible en stock, détails à confirmer.</p>
@@ -1206,7 +1595,9 @@
 
             <div class="product-card" data-group="cuisine" data-sub="frigos">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="frigo-2.jpg" alt="Frigo 2">
+                <div class="product-thumb-box">
+                    <img src="frigo-2.jpg" alt="Frigo 2">
+                </div>
                 <span class="badge">CUISINE - FRIGOS</span>
                 <h3>Frigo 2</h3>
                 <p>Réfrigérateur disponible en stock, détails à confirmer.</p>
@@ -1216,7 +1607,9 @@
 
             <div class="product-card" data-group="cuisine" data-sub="frigos">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="frigo-3.jpg" alt="Frigo 3">
+                <div class="product-thumb-box">
+                    <img src="frigo-3.jpg" alt="Frigo 3">
+                </div>
                 <span class="badge">CUISINE - FRIGOS</span>
                 <h3>Frigo 3</h3>
                 <p>Réfrigérateur disponible en stock, détails à confirmer.</p>
@@ -1226,7 +1619,9 @@
 
             <div class="product-card" data-group="cuisine" data-sub="frigos">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="frigo-4.jpg" alt="Frigo 4">
+                <div class="product-thumb-box">
+                    <img src="frigo-4.jpg" alt="Frigo 4">
+                </div>
                 <span class="badge">CUISINE - FRIGOS</span>
                 <h3>Frigo 4</h3>
                 <p>Réfrigérateur disponible en stock, détails à confirmer.</p>
@@ -1236,7 +1631,9 @@
 
             <div class="product-card" data-group="cuisine" data-sub="frigos">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="frigo-5.jpg" alt="Frigo 5">
+                <div class="product-thumb-box">
+                    <img src="frigo-5.jpg" alt="Frigo 5">
+                </div>
                 <span class="badge">CUISINE - FRIGOS</span>
                 <h3>Frigo 5</h3>
                 <p>Réfrigérateur disponible en stock, détails à confirmer.</p>
@@ -1246,7 +1643,9 @@
 
             <div class="product-card" data-group="cuisine" data-sub="frigos">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="frigo-6.jpg" alt="Frigo 6">
+                <div class="product-thumb-box">
+                    <img src="frigo-6.jpg" alt="Frigo 6">
+                </div>
                 <span class="badge">CUISINE - FRIGOS</span>
                 <h3>Frigo 6</h3>
                 <p>Réfrigérateur disponible en stock, détails à confirmer.</p>
@@ -1257,7 +1656,9 @@
             <!-- BÉBÉ -->
             <div class="product-card" data-group="bebe" data-sub="jouets">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=500" alt="Jouets éducatifs">
+                <div class="product-thumb-box">
+                    <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=500" alt="Jouets éducatifs">
+                </div>
                 <span class="badge">BÉBÉ</span>
                 <h3>Ensemble de jouets éducatifs</h3>
                 <p>Stimule l'imagination et l'éveil des tout-petits.</p>
@@ -1267,7 +1668,9 @@
 
             <div class="product-card" data-group="bebe" data-sub="jouets">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="jouet-1.jpg" alt="Jouet en bois à bascule et chariot">
+                <div class="product-thumb-box">
+                    <img src="jouet-1.jpg" alt="Jouet en bois à bascule et chariot">
+                </div>
                 <span class="badge">BÉBÉ - JOUETS</span>
                 <h3>Jouet à bascule et chariot en bois</h3>
                 <p>Jouet en bois solide et coloré pour enfant.</p>
@@ -1277,7 +1680,9 @@
 
             <div class="product-card" data-group="bebe" data-sub="jouets">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="jouet-2.jpg" alt="Jouet à bascule rouge en bois">
+                <div class="product-thumb-box">
+                    <img src="jouet-2.jpg" alt="Jouet à bascule rouge en bois">
+                </div>
                 <span class="badge">BÉBÉ - JOUETS</span>
                 <h3>Jouet à bascule rouge en bois</h3>
                 <p>Bascule stable avec bois naturel et assise rouge.</p>
@@ -1287,7 +1692,9 @@
 
             <div class="product-card" data-group="bebe" data-sub="jouets">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="jouet-3.jpg" alt="Table d'éveil et d'activités">
+                <div class="product-thumb-box">
+                    <img src="jouet-3.jpg" alt="Table d'éveil et d'activités">
+                </div>
                 <span class="badge">BÉBÉ - JOUETS</span>
                 <h3>Table d'activité et d'éveil</h3>
                 <p>Jouet interactif avec boutons, formes et activités pour tout-petits.</p>
@@ -1297,7 +1704,9 @@
 
             <div class="product-card" data-group="bebe" data-sub="doudou">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="https://images.unsplash.com/photo-1563089145-599997674d42?w=500" alt="Grand nounours">
+                <div class="product-thumb-box">
+                    <img src="https://images.unsplash.com/photo-1563089145-599997674d42?w=500" alt="Grand nounours">
+                </div>
                 <span class="badge">BÉBÉ</span>
                 <h3>Grand nounours moelleux</h3>
                 <p>Doux, sécurisé et parfait pour les câlins.</p>
@@ -1307,7 +1716,9 @@
 
             <div class="product-card" data-group="bebe" data-sub="doudou">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="tigre-1.jpg" alt="Peluche grand tigre face">
+                <div class="product-thumb-box">
+                    <img src="tigre-1.jpg" alt="Peluche grand tigre face">
+                </div>
                 <span class="badge">BÉBÉ</span>
                 <h3>Grande peluche tigre</h3>
                 <p>Peluche douce et imposante pour petits et grands.</p>
@@ -1317,7 +1728,9 @@
 
             <div class="product-card" data-group="bebe" data-sub="doudou">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="tigre-2.jpg" alt="Peluche grand tigre profil">
+                <div class="product-thumb-box">
+                    <img src="tigre-2.jpg" alt="Peluche grand tigre profil">
+                </div>
                 <span class="badge">BÉBÉ</span>
                 <h3>Grande peluche tigre allongé</h3>
                 <p>Matière moelleuse et finitions soignées.</p>
@@ -1327,7 +1740,9 @@
 
             <div class="product-card" data-group="bebe" data-sub="doudou">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="doudou-1.jpg" alt="Lot de trois ours en peluche marron">
+                <div class="product-thumb-box">
+                    <img src="doudou-1.jpg" alt="Lot de trois ours en peluche marron">
+                </div>
                 <span class="badge">BÉBÉ - DOUDOUS ET NOUNOURS</span>
                 <h3>Lot de 3 ours en peluche marron</h3>
                 <p>Trois nounours en peluche marron doux, dont un avec nœud et un avec petit pull.</p>
@@ -1338,7 +1753,9 @@
             <!-- LOISIRS -->
             <div class="product-card" data-group="loisirs" data-sub="sport">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500" alt="Haltères et fitness">
+                <div class="product-thumb-box">
+                    <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500" alt="Haltères et fitness">
+                </div>
                 <span class="badge">LOISIRS</span>
                 <h3>Kit d'haltères ajustables</h3>
                 <p>Parfait pour garder la forme à la maison.</p>
@@ -1348,7 +1765,9 @@
 
             <div class="product-card" data-group="loisirs" data-sub="sport">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="sport-1.jpg" alt="Vélo elliptique Powerpeak Energy Line">
+                <div class="product-thumb-box">
+                    <img src="sport-1.jpg" alt="Vélo elliptique Powerpeak Energy Line">
+                </div>
                 <span class="badge">LOISIRS - APPAREILS DE SPORT</span>
                 <h3>Vélo elliptique Powerpeak Energy Line</h3>
                 <p>Appareil de cardio et renforcement musculaire à domicile.</p>
@@ -1358,7 +1777,9 @@
 
             <div class="product-card" data-group="loisirs" data-sub="sport">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="sport-2.jpg" alt="Vélo elliptique Formula">
+                <div class="product-thumb-box">
+                    <img src="sport-2.jpg" alt="Vélo elliptique Formula">
+                </div>
                 <span class="badge">LOISIRS - APPAREILS DE SPORT</span>
                 <h3>Vélo elliptique Formula</h3>
                 <p>Équipement sportif compact pour entraînement cardio.</p>
@@ -1368,7 +1789,9 @@
 
             <div class="product-card" data-group="loisirs" data-sub="sport">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="sport-3.jpg" alt="Console Formula pour appareil de sport">
+                <div class="product-thumb-box">
+                    <img src="sport-3.jpg" alt="Console Formula pour appareil de sport">
+                </div>
                 <span class="badge">LOISIRS - APPAREILS DE SPORT</span>
                 <h3>Console Formula d'entraînement</h3>
                 <p>Tableau de commande avec boutons Mode, Pulse Recovery et Start/Stop.</p>
@@ -1378,7 +1801,9 @@
 
             <div class="product-card" data-group="loisirs" data-sub="sport">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="sport-4.jpg" alt="Appareils elliptiques et vélo Formula Powerpeak">
+                <div class="product-thumb-box">
+                    <img src="sport-4.jpg" alt="Appareils elliptiques et vélo Formula Powerpeak">
+                </div>
                 <span class="badge">LOISIRS - APPAREILS DE SPORT</span>
                 <h3>Ensemble appareils cardio Formula & Powerpeak</h3>
                 <p>Équipements de fitness disponibles pour entraînement complet.</p>
@@ -1388,7 +1813,9 @@
 
             <div class="product-card" data-group="loisirs" data-sub="sport">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="sport-5.jpg" alt="Console et guidon Powerpeak">
+                <div class="product-thumb-box">
+                    <img src="sport-5.jpg" alt="Console et guidon Powerpeak">
+                </div>
                 <span class="badge">LOISIRS - APPAREILS DE SPORT</span>
                 <h3>Appareil elliptique Powerpeak avec console</h3>
                 <p>Écran de suivi avec fonctions Mode, Body Fat et Recovery.</p>
@@ -1398,7 +1825,9 @@
 
             <div class="product-card" data-group="loisirs" data-sub="sport">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="sport-6.jpg" alt="Mini pédalier de fitness">
+                <div class="product-thumb-box">
+                    <img src="sport-6.jpg" alt="Mini pédalier de fitness">
+                </div>
                 <span class="badge">LOISIRS - APPAREILS DE SPORT</span>
                 <h3>Mini pédalier de fitness</h3>
                 <p>Pédalier compact avec molette de réglage pour jambes et bras.</p>
@@ -1408,7 +1837,9 @@
 
             <div class="product-card" data-group="loisirs" data-sub="sport">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="sport-7.jpg" alt="Haltères bleus HeimSport">
+                <div class="product-thumb-box">
+                    <img src="sport-7.jpg" alt="Haltères bleus HeimSport">
+                </div>
                 <span class="badge">LOISIRS - APPAREILS DE SPORT</span>
                 <h3>Haltères bleus HeimSport</h3>
                 <p>Paire d'haltères ergonomiques pour musculation et remise en forme.</p>
@@ -1418,7 +1849,9 @@
 
             <div class="product-card" data-group="loisirs" data-sub="sport">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="sport-8.jpg" alt="Vélo d'appartement Symex">
+                <div class="product-thumb-box">
+                    <img src="sport-8.jpg" alt="Vélo d'appartement Symex">
+                </div>
                 <span class="badge">LOISIRS - APPAREILS DE SPORT</span>
                 <h3>Vélo d'appartement Symex</h3>
                 <p>Vélo fixe avec selle réglable et pédales à sangles.</p>
@@ -1428,7 +1861,9 @@
 
             <div class="product-card" data-group="loisirs" data-sub="sport">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="sport-9.jpg" alt="Appareil abdominaux AbSwing">
+                <div class="product-thumb-box">
+                    <img src="sport-9.jpg" alt="Appareil abdominaux AbSwing">
+                </div>
                 <span class="badge">LOISIRS - APPAREILS DE SPORT</span>
                 <h3>Appareil d'abdominaux AbSwing</h3>
                 <p>Structure légère avec assise rouge pour travail abdominal.</p>
@@ -1438,7 +1873,9 @@
 
             <div class="product-card" data-group="loisirs" data-sub="sport">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="sport-10.jpg" alt="Raquette de tennis Wilson rouge, noire et blanche avec balle jaune">
+                <div class="product-thumb-box">
+                    <img src="sport-10.jpg" alt="Raquette de tennis Wilson rouge, noire et blanche avec balle jaune">
+                </div>
                 <span class="badge">LOISIRS - APPAREILS DE SPORT</span>
                 <h3>Raquette de tennis Wilson et balle</h3>
                 <p>Raquette de tennis rouge, noire et blanche avec grip blanc et balle jaune fluo Wilson.</p>
@@ -1448,7 +1885,9 @@
 
             <div class="product-card" data-group="loisirs" data-sub="massage">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=500" alt="Appareil de massage">
+                <div class="product-thumb-box">
+                    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=500" alt="Appareil de massage">
+                </div>
                 <span class="badge">LOISIRS</span>
                 <h3>Pistolet de massage musculaire</h3>
                 <p>Détente et récupération rapide après l'effort.</p>
@@ -1459,7 +1898,9 @@
             <!-- PNEUS -->
             <div class="product-card" data-group="pneus" data-sub="pneus">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=500" alt="Pneu voiture">
+                <div class="product-thumb-box">
+                    <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=500" alt="Pneu voiture">
+                </div>
                 <span class="badge">PNEUS</span>
                 <h3>Pneu auto haute performance</h3>
                 <p>Excellente adhérence et durabilité sur route.</p>
@@ -1469,7 +1910,9 @@
 
             <div class="product-card" data-group="pneus" data-sub="pneus">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=500" alt="Pneu SUV">
+                <div class="product-thumb-box">
+                    <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=500" alt="Pneu SUV">
+                </div>
                 <span class="badge">PNEUS</span>
                 <h3>Pneu tout-terrain SUV robuste</h3>
                 <p>Conçu pour résister aux pistes et longs trajets.</p>
@@ -1479,7 +1922,9 @@
 
             <div class="product-card" data-group="pneus" data-sub="pneus">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="pneu-3-15.jpg" alt="Pneu 3.15">
+                <div class="product-thumb-box">
+                    <img src="pneu-3-15.jpg" alt="Pneu 3.15">
+                </div>
                 <span class="badge">PNEUS</span>
                 <h3>Pneu 3.15</h3>
                 <p>Modèle robuste et fiable pour usage quotidien.</p>
@@ -1489,7 +1934,9 @@
 
             <div class="product-card" data-group="pneus" data-sub="pneus">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="pneu-315-80-r22-5.jpg" alt="Pneu 315/80 R 22.5 à crampons">
+                <div class="product-thumb-box">
+                    <img src="pneu-315-80-r22-5.jpg" alt="Pneu 315/80 R 22.5 à crampons">
+                </div>
                 <span class="badge">PNEUS</span>
                 <h3>Pneu 315/80 R 22.5 renforcé</h3>
                 <p>Dimension 315/80 R 22.5 avec sculptures profondes pour charges lourdes.</p>
@@ -1499,7 +1946,9 @@
 
             <div class="product-card" data-group="pneus" data-sub="pneus">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="pneu-pile-rainures.jpg" alt="Pneu à rainures longitudinales">
+                <div class="product-thumb-box">
+                    <img src="pneu-pile-rainures.jpg" alt="Pneu à rainures longitudinales">
+                </div>
                 <span class="badge">PNEUS</span>
                 <h3>Pneu poids lourd à rainures</h3>
                 <p>Profil à rainures et lamelles adapté aux trajets routiers réguliers.</p>
@@ -1509,7 +1958,9 @@
 
             <div class="product-card" data-group="pneus" data-sub="pneus">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="pneu-fleetmaster-bridgestone.jpg" alt="Pneu Fleetmaster et Bridgestone">
+                <div class="product-thumb-box">
+                    <img src="pneu-fleetmaster-bridgestone.jpg" alt="Pneu Fleetmaster et Bridgestone">
+                </div>
                 <span class="badge">PNEUS</span>
                 <h3>Pneu Fleetmaster / Bridgestone</h3>
                 <p>Modèle robuste à gros pavés pour chantiers et transport lourd.</p>
@@ -1519,7 +1970,9 @@
 
             <div class="product-card" data-group="pneus" data-sub="pneus">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="pneu-blocs-route.jpg" alt="Pneu à blocs mixtes">
+                <div class="product-thumb-box">
+                    <img src="pneu-blocs-route.jpg" alt="Pneu à blocs mixtes">
+                </div>
                 <span class="badge">PNEUS</span>
                 <h3>Pneu à sculptures mixtes</h3>
                 <p>Bande de roulement à blocs adhérents pour usage polyvalent.</p>
@@ -1529,7 +1982,9 @@
 
             <div class="product-card" data-group="pneus" data-sub="pneus">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="pneu-nt-wtd.jpg" alt="Pneu NT WTD">
+                <div class="product-thumb-box">
+                    <img src="pneu-nt-wtd.jpg" alt="Pneu NT WTD">
+                </div>
                 <span class="badge">PNEUS</span>
                 <h3>Pneu NT WTD haute résistance</h3>
                 <p>Carcasse solide et rainures stables pour camions et remorques.</p>
@@ -1539,7 +1994,9 @@
 
             <div class="product-card" data-group="pneus" data-sub="pneus">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="pneu-sculptures-lourdes.jpg" alt="Pneu à sculptures profondes">
+                <div class="product-thumb-box">
+                    <img src="pneu-sculptures-lourdes.jpg" alt="Pneu à sculptures profondes">
+                </div>
                 <span class="badge">PNEUS</span>
                 <h3>Pneu poids lourd à crampons</h3>
                 <p>Adhérence renforcée sur routes et terrains exigeants.</p>
@@ -1549,7 +2006,9 @@
 
             <div class="product-card" data-group="pneus" data-sub="pneus">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="pneu-x-works-hd.jpg" alt="Pneu X Works HD 315/80">
+                <div class="product-thumb-box">
+                    <img src="pneu-x-works-hd.jpg" alt="Pneu X Works HD 315/80">
+                </div>
                 <span class="badge">PNEUS</span>
                 <h3>Pneu X Works HD (315/80)</h3>
                 <p>Modèle renforcé conçu pour résister aux chocs et charges soutenues.</p>
@@ -1559,7 +2018,9 @@
 
             <div class="product-card" data-group="pneus" data-sub="pneus">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="pneu-lot-marquages.jpg" alt="Pneu à blocs hexagonaux">
+                <div class="product-thumb-box">
+                    <img src="pneu-lot-marquages.jpg" alt="Pneu à blocs hexagonaux">
+                </div>
                 <span class="badge">PNEUS</span>
                 <h3>Pneu à blocs renforcés</h3>
                 <p>Sculpture résistante à l'usure pour utilitaires et poids lourds.</p>
@@ -1569,7 +2030,9 @@
 
             <div class="product-card" data-group="pneus" data-sub="pneus">
                 <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
-                <img src="pneu-chevrons-blocs.jpg" alt="Pneu à chevrons et pavés">
+                <div class="product-thumb-box">
+                    <img src="pneu-chevrons-blocs.jpg" alt="Pneu à chevrons et pavés">
+                </div>
                 <span class="badge">PNEUS</span>
                 <h3>Pneu à chevrons tout-terrain</h3>
                 <p>Motricité fiable sur sols meubles, pistes et longs parcours.</p>
@@ -1621,6 +2084,8 @@
         const productCards = Array.from(document.querySelectorAll('.product-card'));
         const hoverPreviewOverlay = document.getElementById('hoverPreviewOverlay');
         const hoverPreviewImg = document.getElementById('hoverPreviewImg');
+        const phoneShowcaseVideo = document.getElementById('phoneShowcaseVideo');
+        const shoeHoverVideos = document.querySelectorAll('.shoe-hover-video');
 
         function showHoverPreview(sourceImg) {
             if (!sourceImg || !sourceImg.src) return;
@@ -1639,6 +2104,35 @@
             img.addEventListener('mouseleave', hideHoverPreview);
         });
 
+        // Lecture automatique au survol de la souris sur la vidéo "Téléphone portable"
+        if (phoneShowcaseVideo) {
+            phoneShowcaseVideo.addEventListener('mouseenter', () => {
+                const playPromise = phoneShowcaseVideo.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(() => {});
+                }
+            });
+
+            phoneShowcaseVideo.addEventListener('mouseleave', () => {
+                phoneShowcaseVideo.pause();
+            });
+        }
+
+        // Lecture automatique au survol du curseur sur les vidéos de chaussures
+        shoeHoverVideos.forEach((video) => {
+            const card = video.closest('.product-card') || video;
+            card.addEventListener('mouseenter', () => {
+                const playPromise = video.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(() => {});
+                }
+            });
+
+            card.addEventListener('mouseleave', () => {
+                video.pause();
+            });
+        });
+
         themeToggleBtn.addEventListener('click', () => {
             const html = document.documentElement;
             if (html.getAttribute('data-theme') === 'dark') {
@@ -1654,8 +2148,11 @@
             const btnCart = card.querySelector('.btn-cart');
             const btnWhatsapp = card.querySelector('.btn-whatsapp');
             const title = card.querySelector('h3').innerText.trim();
+            const isOrderOnly = Boolean(card.querySelector('.order-only-panel'));
 
-            const msg = `Bonjour, je souhaite commander : ${title}`;
+            const msg = isOrderOnly
+                ? `Bonjour, je souhaite passer commande (sur commande uniquement) pour : ${title}`
+                : `Bonjour, je souhaite commander : ${title}`;
             btnWhatsapp.href = `https://api.whatsapp.com/send/?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(msg)}`;
 
             btnCart.addEventListener('click', () => {
@@ -1663,7 +2160,7 @@
                 if (existing) {
                     existing.qty += 1;
                 } else {
-                    cart.push({ title, qty: 1 });
+                    cart.push({ title, qty: 1, orderOnly: isOrderOnly });
                 }
                 updateCart();
                 
@@ -1691,10 +2188,11 @@
             let whatsappText = "Bonjour, je souhaite commander les articles suivants :\n";
 
             cart.forEach((item, index) => {
-                whatsappText += `- ${item.title} (x${item.qty})\n`;
+                const tag = item.orderOnly ? " [Sur commande uniquement]" : "";
+                whatsappText += `- ${item.title}${tag} (x${item.qty})\n`;
 
                 const li = document.createElement('li');
-                li.innerHTML = `<span>${item.title} <strong>(x${item.qty})</strong></span> <span><button class="btn-remove" onclick="removeCartItem(${index})">X</button></span>`;
+                li.innerHTML = `<span>${item.title}${tag} <strong>(x${item.qty})</strong></span> <span><button class="btn-remove" onclick="removeCartItem(${index})">X</button></span>`;
                 cartItemsList.appendChild(li);
             });
 
